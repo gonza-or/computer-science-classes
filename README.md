@@ -2,18 +2,18 @@
 
 Clases, actividades y materiales de Ciencias de la Computación para educación media básica.
 
-El sitio organiza las clases en tres grados, siguiendo los programas de Tramo 5 y Tramo 6, y una sección de ciberseguridad avanzada para adultos:
+El sitio organiza las clases en dos niveles. El nivel liceal tiene tres grados, siguiendo los programas de Tramo 5 y Tramo 6. El nivel avanzado tiene ciberseguridad para adultos:
 
 - **7.º · Tramo 5.** Énfasis en alfabetización y ciudadanía digital.
 - **8.º · Tramo 5.** Énfasis en tecnología: dispositivos digitales y analógicos que recolectan datos.
 - **9.º · Tramo 6.** Énfasis en programación, con más autonomía y productos de mayor complejidad.
 - **Ciberseguridad avanzada.** Tres clases para adultos: identidad y criptografía, redes y aplicaciones, detección y respuesta.
 
-Este material es propio. Las clases de grado están basadas en esos programas. **No es material oficial** de ANEP, Ceibal ni BIOS.
+Este material es propio. Las clases de grado están basadas en esos programas.
 
 ## Cómo está armado
 
-El inicio permite elegir el grado o la sección avanzada. Cada clase de grado indica el grado, los contenidos y los criterios de logro que trabaja. Las clases avanzadas indican objetivos propios, sin competencias de ANEP.
+El inicio separa el nivel liceal y el nivel avanzado. Desde el nivel liceal se elige el grado. Cada clase de grado indica el grado, los contenidos y los criterios de logro que trabaja. Las clases avanzadas indican objetivos propios.
 
 Las clases nuevas están pensadas para un bloque remoto de 45 minutos. Algunas clases anteriores tienen otra duración: en cada una, el botón **Programa** indica cómo usarlas en ese bloque.
 

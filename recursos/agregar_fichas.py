@@ -74,7 +74,7 @@ def bloque(datos):
   <p><strong>Competencia:</strong> %s</p>
   <p><strong>Contenidos:</strong> %s</p>
   <p><strong>Criterios de logro:</strong> %s</p>
-  <p>Material propio. No es material oficial de ANEP, Ceibal ni BIOS.</p>
+  <p>Material propio.</p>
   <p><a href="%s">Volver al grado</a> · <a href="index.html">Inicio</a></p>
 </aside>
 <script src="recursos/ficha.js"></script>

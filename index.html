@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Clases de Ciencias de la Computación organizadas por grado: 7.º, 8.º y 9.º, y una sección de ciberseguridad avanzada."
+      content="Clases de Ciencias de la Computación organizadas por nivel: liceal, con 7.º, 8.º y 9.º, y avanzado, con ciberseguridad."
     />
     <title>Clases de Informática</title>
 
@@ -52,6 +52,15 @@
         line-height: 1.5;
       }
 
+      .nivel {
+        margin-bottom: 36px;
+      }
+
+      .nivel h2 {
+        font-size: 1.35rem;
+        margin-bottom: 16px;
+      }
+
       .clases {
         display: grid;
         grid-template-columns: repeat(2, 1fr);
@@ -84,7 +93,7 @@
         margin-bottom: 14px;
       }
 
-      .clase h2 {
+      .clase h3 {
         font-size: 1.25rem;
         margin-bottom: 8px;
       }
@@ -117,50 +126,57 @@
     <main class="contenedor">
       <h1>Clases de Informática</h1>
       <p class="introduccion">
-        Elegí el grado o la sección de ciberseguridad avanzada.
+        Elegí el nivel, el grado o la sección de ciberseguridad avanzada.
       </p>
       <p class="aviso">
         Material propio. Las clases de 7.º, 8.º y 9.º se basan en los programas
-        de Ciencias de la Computación de Tramo 5 y Tramo 6. No es material
-        oficial de ANEP, Ceibal ni BIOS.
+        de Ciencias de la Computación de Tramo 5 y Tramo 6.
       </p>
 
-      <section class="clases" aria-label="Niveles disponibles">
-        <a class="clase" href="nivel-7.html">
-          <div class="icon">7️⃣</div>
-          <h2>7.º · Tramo 5</h2>
-          <p>
-            Alfabetización y ciudadanía digital. Primeros algoritmos, bloques e
-            inteligencia artificial.
-          </p>
-        </a>
+      <section class="nivel" aria-labelledby="nivel-liceal">
+        <h2 id="nivel-liceal">Nivel liceal</h2>
+        <div class="clases">
+          <a class="clase" href="nivel-7.html">
+            <div class="icon">7️⃣</div>
+            <h3>7.º · Tramo 5</h3>
+            <p>
+              Alfabetización y ciudadanía digital. Primeros algoritmos, bloques e
+              inteligencia artificial.
+            </p>
+          </a>
 
-        <a class="clase" href="nivel-8.html">
-          <div class="icon">8️⃣</div>
-          <h2>8.º · Tramo 5</h2>
-          <p>
-            Tecnología: dispositivos, sensores y datos para reconocer y
-            modificar el entorno.
-          </p>
-        </a>
+          <a class="clase" href="nivel-8.html">
+            <div class="icon">8️⃣</div>
+            <h3>8.º · Tramo 5</h3>
+            <p>
+              Tecnología: dispositivos, sensores y datos para reconocer y
+              modificar el entorno.
+            </p>
+          </a>
 
-        <a class="clase" href="nivel-9.html">
-          <div class="icon">9️⃣</div>
-          <h2>9.º · Tramo 6</h2>
-          <p>
-            Programación con más autonomía, productos más complejos y bases de
-            datos.
-          </p>
-        </a>
+          <a class="clase" href="nivel-9.html">
+            <div class="icon">9️⃣</div>
+            <h3>9.º · Tramo 6</h3>
+            <p>
+              Programación con más autonomía, productos más complejos y bases de
+              datos.
+            </p>
+          </a>
+        </div>
+      </section>
 
-        <a class="clase" href="ciberseguridad-avanzada.html">
-          <div class="icon">AV</div>
-          <h2>Ciberseguridad avanzada</h2>
-          <p>
-            Tres clases para adultos: identidad y criptografía, redes y
-            aplicaciones, detección y respuesta.
-          </p>
-        </a>
+      <section class="nivel" aria-labelledby="nivel-avanzado">
+        <h2 id="nivel-avanzado">Nivel avanzado</h2>
+        <div class="clases">
+          <a class="clase" href="ciberseguridad-avanzada.html">
+            <div class="icon">AV</div>
+            <h3>Ciberseguridad avanzada</h3>
+            <p>
+              Tres clases para adultos: identidad y criptografía, redes y
+              aplicaciones, detección y respuesta.
+            </p>
+          </a>
+        </div>
       </section>
 
       <footer>
