@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Clase de 45 minutos sobre superficie de ataque, segmentación, mínimo privilegio e inyección, XSS, CSRF y control de acceso.">
+  <title>Seguridad de redes y aplicaciones · Avanzado</title>
+  <link rel="stylesheet" href="recursos/clase-avanzada.css">
+</head>
+<body>
+  <div class="tema">AVANZADO · REDES Y APPS</div>
+  <a class="volver" href="ciberseguridad-avanzada.html">← Volver a la sección</a>
+  <div class="progreso" id="progreso" aria-live="polite">1 / 10</div>
+
+  <main class="presentacion" aria-label="Seguridad de redes y aplicaciones · Avanzado">
+<section class="diapositiva activa" data-nota="Dejá claro que no se van a escanear redes ni probar formularios de sitios reales.">
+<div class="contenido">
+<div class="portada">
+<div>
+<span class="insignia">Clase 2 de 3 · 45 minutos</span>
+<h1>Seguridad de redes<br>y aplicaciones</h1>
+<p class="introduccion">Cada puerto abierto, cada formulario y cada permiso de más agranda lo que hay que defender.</p>
+</div>
+<aside class="tarjeta-portada">
+<p>La defensa se diseña en capas: menos servicios, zonas separadas, privilegio mínimo y el servidor validando cada pedido.</p>
+<small>Seguimos con el Portal Norte ficticio. Se explica el mecanismo y la defensa. No se prueba ningún sistema.</small>
+</aside></div>
+<div class="ficha">
+<p><strong>Ciberseguridad avanzada · adultos</strong> · 45 minutos · aula remota</p>
+<p><strong>Objetivos:</strong></p>
+<ul><li>Identificar la superficie de ataque de un servicio publicado.</li><li>Relacionar puertos, servicios, segmentación y firewalls.</li><li>Aplicar mínimo privilegio a cuentas, procesos y conexiones a datos.</li><li>Explicar el mecanismo y la defensa de inyección, XSS, CSRF y control de acceso roto.</li></ul>
+<p><strong>Contenidos:</strong></p>
+<ul><li>Superficie de ataque, puertos y servicios.</li><li>Segmentación, firewalls y mínimo privilegio.</li><li>Inyección, XSS, CSRF y control de acceso roto.</li></ul>
+<p>Material propio. No es material oficial de ANEP, Ceibal ni BIOS. Los ejemplos son ficticios. No se usan contraseñas reales ni sistemas reales.</p>
+</div>
+</div></section>
+<section class="diapositiva" data-nota="Pedí que listen superficie, no herramientas. Si aparece 'escaneo', redirigí a inventario y exposición.">
+<div class="contenido">
+<span class="insignia">Superficie · 5 min</span>
+<h2>La superficie de ataque es todo lo que puede recibir una entrada.</h2>
+<p class="definicion"><strong>Superficie de ataque:</strong> puertos, formularios, APIs, cargas de archivos, cuentas, paneles, actualizaciones pendientes y cualquier canal por el que un dato o una acción llega al sistema.</p>
+<div class="rejilla dos"><article class="tarjeta"><h3>Portal Norte, vista externa</h3><ul><li>HTTPS en 443 para socios</li><li>Panel /admin publicado en Internet</li><li>API de consulta de fichas</li><li>SSH abierto para 'cualquier urgencia'</li></ul></article><article class="tarjeta"><h3>Cómo se reduce</h3><ul><li>Apagar el servicio que no se usa</li><li>Sacar el panel de la red pública</li><li>Autenticar y autorizar la API</li><li>Dejar SSH solo desde una red de administración</li></ul></article></div>
+<div class="aviso"><div><strong>Para recordar</strong><p>Un inventario viejo miente. Si nadie sabe que el puerto sigue abierto, ese puerto igual cuenta.</p></div></div>
+</div></section>
+<section class="diapositiva" data-nota="No pidas que listen puertos de su casa o del trabajo. Quedate en la tabla ficticia.">
+<div class="contenido">
+<span class="insignia">Puertos · 5 min</span>
+<h2>Un puerto abierto es un servicio esperando conexiones.</h2>
+<p class="definicion">Si el proceso escucha en todas las interfaces, acepta tráfico de cualquier red a la que el equipo esté conectado. El firewall decide después si ese tráfico llega. Un servicio desactualizado en un puerto 'correcto' sigue siendo superficie.</p>
+<table class="tabla"><tr><th>Puerto</th><th>Servicio habitual</th><th>Pregunta de defensa</th></tr><tr><td>443</td><td>HTTPS</td><td>¿El certificado y TLS están al día?</td></tr><tr><td>22</td><td>SSH</td><td>¿Hace falta en Internet, o solo en la red de administración?</td></tr><tr><td>3306</td><td>Motor de base de datos</td><td>¿Por qué se vería desde fuera de la aplicación?</td></tr><tr><td>8080</td><td>Aplicación alternativa</td><td>¿Es un resto de prueba que nadie apagó?</td></tr></table>
+<div class="aviso"><div><strong>Para recordar</strong><p>Cerrar un puerto que nadie usa baja la superficie sin tocar la aplicación.</p></div></div>
+</div></section>
+<section class="diapositiva" data-nota="Dibujá las cinco capas en voz alta. Preguntá qué pasa si la base acepta conexiones desde Internet.">
+<div class="contenido">
+<span class="insignia">Segmentación · 6 min</span>
+<h2>Separar zonas limita hasta dónde llega un compromiso.</h2>
+<p class="definicion"><strong>Firewall:</strong> filtra según origen, destino, puerto y, si es stateful, según el estado de la conexión. <strong>Segmentar:</strong> poner recursos de distinta confianza en redes distintas, con reglas entre ellas.</p>
+<div class="capas"><div class="capa"><strong>Internet</strong><span>Cualquier origen. Acá no debería verse la base ni el panel interno.</span></div><div class="capa"><strong>Firewall externo</strong><span>Deja pasar 443 hacia la web. Deniega el resto por defecto.</span></div><div class="capa"><strong>DMZ</strong><span>El servidor web del Portal Norte. Comprometido, no tiene que ver discos internos.</span></div><div class="capa"><strong>Firewall interno</strong><span>Solo la aplicación habla con la base, en el puerto del motor.</span></div><div class="capa"><strong>Red interna</strong><span>Base de datos, archivos y copias. Sin ruta directa desde Internet.</span></div></div>
+<div class="aviso"><div><strong>Para recordar</strong><p>La política por defecto es denegar. Una regla amplia 'por si acaso' abre de nuevo la zona que se quiso cerrar.</p></div></div>
+</div></section>
+<section class="diapositiva" data-nota="Relacioná con la clase anterior: autenticar a ana.rios no le da privilegios de administración.">
+<div class="contenido">
+<span class="insignia">Privilegio · 4 min</span>
+<h2>Mínimo privilegio acota el daño de una cuenta tomada.</h2>
+<div class="rejilla tres"><article class="tarjeta"><h3>Persona</h3><p>ana.rios consulta fichas. No administra el servidor ni el motor de base.</p></article><article class="tarjeta"><h3>Aplicación</h3><p>El portal se conecta a la base con un usuario que lee y escribe las tablas del padrón, no con el administrador del motor.</p></article><article class="tarjeta"><h3>Proceso</h3><p>El servicio web corre con una cuenta de sistema propia, sin permiso de instalar software ni de leer copias de respaldo.</p></article></div>
+<div class="aviso"><div><strong>Para recordar</strong><p>Un permiso extra 'para no trabar el despliegue' queda disponible también para quien use esa cuenta después.</p></div></div>
+</div></section>
+<section class="diapositiva" data-nota="Explicá el mecanismo y la defensa. No escribas ni pidas cadenas de prueba. Si alguien propone 'probar en el portal real', cortá: el sistema es ficticio y no se ataca.">
+<div class="contenido">
+<span class="insignia">Inyección · 5 min</span>
+<h2>Hay inyección cuando un dato de afuera se interpreta como instrucción.</h2>
+<p class="definicion"><strong>Mecanismo:</strong> la aplicación arma una consulta o un comando pegando texto que vino del usuario. El motor deja de tratar ese texto solo como dato y ejecuta parte como instrucción. El mismo error aparece en SQL, en comandos del sistema o en filtros de búsqueda.</p>
+<div class="rejilla dos"><article class="tarjeta alerta"><h3>Qué se rompe</h3><p>El atacante no necesita la contraseña de la base. Usa el canal previsto, el formulario, para que el motor haga otra cosa: leer de más, cambiar un registro o saltarse un filtro.</p></article><article class="tarjeta ok"><h3>Defensa</h3><ul><li>Consultas parametrizadas: la instrucción y el dato viajan separados</li><li>Validar tipo y rango en el servidor</li><li>Cuenta de base con mínimo privilegio</li><li>Errores internos fuera de la respuesta al usuario</li></ul></article></div>
+<div class="aviso"><div><strong>Para recordar</strong><p>Filtrar comillas en el navegador no alcanza. La validación que cuenta es la del servidor, y la consulta no se arma por concatenación.</p></div></div>
+</div></section>
+<section class="diapositiva" data-nota="No muestres un payload. Alcanza con 'el navegador ejecuta lo que cree que es marcado'. Relacioná HttpOnly con la clase de sesiones.">
+<div class="contenido">
+<span class="insignia">XSS · 5 min</span>
+<h2>XSS ocurre cuando el navegador trata un dato como marcado.</h2>
+<p class="definicion"><strong>Mecanismo:</strong> la página inserta texto no confiable en el HTML sin codificarlo. El navegador de quien mira interpreta ese texto como marcado o script y lo ejecuta en el origen del Portal Norte, con la sesión de esa persona.</p>
+<div class="rejilla dos"><article class="tarjeta"><h3>Dónde entra</h3><p>Un campo de comentario, un nombre de ficha o un parámetro de la URL que la aplicación vuelve a mostrar. Si se guarda, afecta a quien abra esa ficha después.</p></article><article class="tarjeta ok"><h3>Defensa</h3><ul><li>Codificar la salida según el contexto: HTML, atributo o script</li><li>Tratar el dato como texto, no como HTML</li><li>Content-Security-Policy como capa extra</li><li>Cookie de sesión HttpOnly</li></ul></article></div>
+<div class="aviso"><div><strong>Para recordar</strong><p>Escapar al mostrar es distinto de validar al guardar. Un dato válido para la base puede seguir siendo peligroso si se pega crudo en la página.</p></div></div>
+</div></section>
+<section class="diapositiva" data-nota="No armes un formulario de ataque. El ejemplo de id=1842 es ficticio y alcanza para el control de acceso.">
+<div class="contenido">
+<span class="insignia">CSRF y acceso · 5 min</span>
+<h2>La cookie viaja sola. El identificador del recurso no autoriza.</h2>
+<div class="rejilla dos"><article class="tarjeta"><h3>CSRF</h3><p>El navegador adjunta la cookie de sesión a pedidos hacia el Portal Norte. Si otro sitio dispara una acción y el servidor solo mira la cookie, se ejecuta un cambio que la persona no pidió en esa pantalla.</p></article><article class="tarjeta ok"><h3>Defensa CSRF</h3><p>Token anti-CSRF ligado a la sesión, cookies SameSite y confirmación en acciones sensibles. El servidor rechaza el pedido que no trae esa prueba.</p></article><article class="tarjeta"><h3>Control de acceso roto</h3><p>ana.rios abre /ficha?id=1842. El servidor entrega ese registro porque el número vino en la URL, sin comprobar que la sesión pueda verlo.</p></article><article class="tarjeta ok"><h3>Defensa de acceso</h3><p>Autorizar en el servidor en cada pedido, con la identidad de la sesión. El identificador del recurso no es una prueba de permiso.</p></article></div>
+<div class="aviso"><div><strong>Para recordar</strong><p>Ocultar el botón en la interfaz no es control de acceso. El pedido directo al servidor tiene que fallar igual.</p></div></div>
+</div></section>
+<section class="diapositiva" data-nota="Respuestas: 1 y 2, el puerto 3306 y la base en red interna; 3, el dato deja de interpretarse como SQL; 4, que la sesión pueda ver 1842. Cinco minutos de trabajo, tres de puesta en común.">
+<div class="contenido">
+<span class="insignia">Actividad · 8 min</span>
+<h2>Marcá exposición, zona y fallo de autorización.</h2>
+<p class="introduccion">Diagrama ficticio: Internet llega al firewall; el firewall publica 443 y también 3306; la web concatena el campo socio en la consulta; /ficha?id= muestra cualquier número si hay sesión.</p>
+<div class="rejilla dos"><article class="tarjeta"><h3>1. Superficie</h3><p>¿Qué no debería verse desde Internet?</p></article><article class="tarjeta"><h3>2. Segmentación</h3><p>¿Dónde tendría que quedar el motor de base?</p></article><article class="tarjeta"><h3>3. Inyección</h3><p>¿Qué cambia si la consulta pasa a ser parametrizada?</p></article><article class="tarjeta"><h3>4. Acceso</h3><p>¿Qué tiene que comprobar el servidor al abrir /ficha?id=1842?</p></article></div>
+<div class="opciones"><button type="button" class="opcion" data-correcta="no" data-mal="La sesión identifica. La autorización decide si esa identidad puede ver ese registro.">Si hay sesión, cualquier id de ficha es válido.</button><button type="button" class="opcion" data-correcta="si" data-ok="Correcto. Cerrás superficie, separás la instrucción del dato y autorizás en el servidor.">3306 no se publica; la consulta va parametrizada; el servidor autoriza el id contra la sesión.</button><button type="button" class="opcion" data-correcta="no" data-mal="El menú no controla un pedido directo al servidor.">Alcanza con ocultar el enlace a las fichas ajenas en el menú.</button></div><p class="mensaje" aria-live="polite"></p>
+</div></section>
+<section class="diapositiva" data-nota="Cerrá con superficie, segmentación, privilegio y autorización en el servidor.">
+<div class="contenido">
+<span class="insignia">Cierre · 3 min</span>
+<h2>Ticket de salida</h2>
+<div class="rejilla tres"><article class="tarjeta"><h3>Superficie</h3><p>Un elemento del Portal Norte que no debería estar publicado.</p></article><article class="tarjeta"><h3>Mínimo privilegio</h3><p>Un permiso que la aplicación no necesita.</p></article><article class="tarjeta"><h3>Una defensa</h3><p>Parametrizar, codificar la salida, token CSRF o autorizar el id en el servidor.</p></article></div>
+<div class="aviso"><div><strong>Para recordar</strong><p>Una respuesta por punto, en el chat.</p></div></div>
+</div></section>
+  </main>
+
+  <div class="puntos" id="puntos" aria-hidden="true"></div>
+  <button type="button" class="boton-notas" id="botonNotas">Notas</button>
+  <aside class="notas" id="notas">
+    <h3>Notas para el docente</h3>
+    <p id="textoNotas"></p>
+  </aside>
+  <div class="navegacion">
+    <button type="button" id="anterior" aria-label="Diapositiva anterior">← Atrás</button>
+    <button type="button" id="siguiente" aria-label="Diapositiva siguiente">Siguiente →</button>
+  </div>
+
+  <script src="recursos/clase.js"></script>
+</body>
+</html>

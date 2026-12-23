@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Clase de 45 minutos sobre hashing, almacenamiento de contraseñas, TLS, sesiones, MFA y passkeys.">
+  <title>Identidad, autenticación y criptografía · Avanzado</title>
+  <link rel="stylesheet" href="recursos/clase-avanzada.css">
+</head>
+<body>
+  <div class="tema">AVANZADO · IDENTIDAD</div>
+  <a class="volver" href="ciberseguridad-avanzada.html">← Volver a la sección</a>
+  <div class="progreso" id="progreso" aria-live="polite">1 / 10</div>
+
+  <main class="presentacion" aria-label="Identidad, autenticación y criptografía · Avanzado">
+<section class="diapositiva activa" data-nota="Presentá la clase en 3 minutos. Pedí que no escriban contraseñas reales en el chat.">
+<div class="contenido">
+<div class="portada">
+<div>
+<span class="insignia">Clase 1 de 3 · 45 minutos</span>
+<h1>Identidad, autenticación<br>y criptografía</h1>
+<p class="introduccion">Un sistema tiene que saber quién pide un recurso, cómo lo prueba y qué puede hacer después.</p>
+</div>
+<aside class="tarjeta-portada">
+<p>La contraseña no se guarda. Se guarda un hash lento, con salt, y el login compara el resultado.</p>
+<small>Trabajamos con el Portal Norte, un sistema ficticio de una cooperativa. No uses tus credenciales reales.</small>
+</aside></div>
+<div class="ficha">
+<p><strong>Ciberseguridad avanzada · adultos</strong> · 45 minutos · aula remota</p>
+<p><strong>Objetivos:</strong></p>
+<ul><li>Distinguir identificación, autenticación y autorización.</li><li>Explicar la diferencia entre hash y cifrado, y por qué una contraseña se almacena hasheada.</li><li>Describir salt, bcrypt y Argon2 como mecanismos de almacenamiento.</li><li>Relacionar criptografía simétrica, asimétrica, certificados y TLS.</li><li>Explicar sesiones, tokens, MFA y passkeys.</li></ul>
+<p><strong>Contenidos:</strong></p>
+<ul><li>Identificación, autenticación y autorización.</li><li>Hashing frente a cifrado. Salt, bcrypt y Argon2.</li><li>Criptografía simétrica y asimétrica. Certificados y TLS.</li><li>Sesiones, tokens, MFA y passkeys.</li></ul>
+<p>Material propio. No es material oficial de ANEP, Ceibal ni BIOS. Los ejemplos son ficticios. No se usan contraseñas reales ni sistemas reales.</p>
+</div>
+</div></section>
+<section class="diapositiva" data-nota="Pedí un ejemplo de cada paso con el Portal Norte. Si alguien dice 'entré, entonces puedo todo', marcá la diferencia con autorización.">
+<div class="contenido">
+<span class="insignia">Identidad · 5 min</span>
+<h2>Identificar, autenticar y autorizar son pasos distintos.</h2>
+<p class="definicion"><strong>Identificación:</strong> declarar quién sos. <strong>Autenticación:</strong> probarlo. <strong>Autorización:</strong> decidir qué puede hacer esa identidad ya autenticada.</p>
+<div class="rejilla tres"><article class="tarjeta"><h3>Identificación</h3><p>ana.rios escribe su usuario en el Portal Norte. El sistema todavía no sabe si es ella.</p></article><article class="tarjeta"><h3>Autenticación</h3><p>Presenta una prueba: contraseña, passkey o un segundo factor. El servidor verifica esa prueba.</p></article><article class="tarjeta"><h3>Autorización</h3><p>Con la sesión abierta, el servidor decide si ana.rios puede leer el padrón o solo su propia ficha.</p></article></div>
+<div class="aviso"><div><strong>Para recordar</strong><p>Un login correcto no alcanza. Cada pedido posterior tiene que volver a autorizarse en el servidor.</p></div></div>
+</div></section>
+<section class="diapositiva" data-nota="Si aparece 'encriptar la contraseña', corregí el término: para guardarla se usa hash, no cifrado reversible.">
+<div class="contenido">
+<span class="insignia">Hash y cifrado · 5 min</span>
+<h2>El hash resume. El cifrado oculta y se puede revertir.</h2>
+<table class="tabla"><tr><th></th><th>Hash</th><th>Cifrado</th></tr><tr><td>Qué hace</td><td>Produce un resumen de largo fijo a partir de cualquier entrada.</td><td>Transforma datos con una clave para que no se lean en claro.</td></tr><tr><td>Vuelta atrás</td><td>No está pensado para recuperar la entrada.</td><td>Sí, con la clave correcta.</td></tr><tr><td>Uso típico</td><td>Integridad de un archivo. Almacenar contraseñas.</td><td>Confidencialidad en tránsito o en disco.</td></tr><tr><td>Ejemplo</td><td>SHA-256 de un instalador, para detectar un cambio.</td><td>AES-256 sobre un volumen o sobre el tráfico TLS.</td></tr></table>
+<div class="aviso"><div><strong>Para recordar</strong><p>Si un servicio puede mandarte la contraseña original, no la está hasheando: la tiene recuperable.</p></div></div>
+</div></section>
+<section class="diapositiva" data-nota="El texto rio-azul-17 es ficticio. No pidas que hasheen una contraseña propia. Mostrá el formato, no una herramienta de cracking.">
+<div class="contenido">
+<span class="insignia">Contraseñas · 6 min</span>
+<h2>Salt, bcrypt y Argon2 encarecen cada intento.</h2>
+<div class="flujo"><div class="paso"><strong>Entrada</strong><span>Contraseña ficticia del alta, más un salt aleatorio de ese usuario.</span></div><div class="flecha" aria-hidden="true">→</div><div class="paso"><strong>Función lenta</strong><span>bcrypt o Argon2, con costo de tiempo y, en Argon2, de memoria.</span></div><div class="flecha" aria-hidden="true">→</div><div class="paso"><strong>Registro</strong><span>Se guardan algoritmo, parámetros, salt y hash. La contraseña no queda.</span></div><div class="flecha" aria-hidden="true">→</div><div class="paso"><strong>Login</strong><span>Se recalcula con el salt guardado y se compara. No se 'descifra' nada.</span></div></div>
+<code class="codigo">Registro ficticio, formato ilustrativo:
+$argon2id$v=19$m=65536,t=3,p=1$c2FsdEZhbHNv$R3J1cG9IYXNoRmFsc28K
+
+El servidor no guarda:  rio-azul-17</code>
+<div class="rejilla dos"><article class="tarjeta"><h3>Salt</h3><p>Valor aleatorio distinto por usuario. Dos personas con la misma contraseña ficticia quedan con hashes distintos. También invalida tablas precalculadas.</p></article><article class="tarjeta"><h3>bcrypt y Argon2</h3><p>bcrypt usa un factor de costo. Argon2id permite fijar memoria, tiempo y paralelismo. SHA-256 solo es demasiado rápido para este uso: un atacante prueba muchísimos candidatos por segundo.</p></article></div>
+<div class="aviso"><div><strong>Para recordar</strong><p>El costo se sube cuando el hardware mejora. Un hash lento no impide una contraseña débil: reduce la velocidad de prueba.</p></div></div>
+</div></section>
+<section class="diapositiva" data-nota="No hace falta la matemática de RSA. Sí hace falta el papel de cada clave y por qué TLS no cifra todo el tráfico con RSA.">
+<div class="contenido">
+<span class="insignia">Claves · 5 min</span>
+<h2>Simétrica y asimétrica resuelven problemas distintos.</h2>
+<p class="definicion">En la práctica se combinan. El tramo asimétrico autentica y acuerda material de clave. El tramo simétrico cifra el grueso de los datos, porque es más eficiente.</p>
+<div class="rejilla dos"><article class="tarjeta"><h3>Simétrica</h3><p>La misma clave cifra y descifra. AES es el algoritmo habitual. Es rápida para volúmenes grandes. El problema es repartir esa clave sin que viaje en claro.</p></article><article class="tarjeta"><h3>Asimétrica</h3><p>Hay un par: clave pública y clave privada. Lo que se cifra o verifica con una se opera con la otra. RSA y las curvas elípticas entran acá. La privada no se comparte.</p></article></div>
+<div class="aviso"><div><strong>Para recordar</strong><p>Publicar la clave pública es correcto. Filtrar la privada compromete todo lo que dependa de ese par.</p></div></div>
+</div></section>
+<section class="diapositiva" data-nota="Usá el dominio ficticio portal.norte.example. No abras sitios reales con certificados vencidos para 'mostrar el error'.">
+<div class="contenido">
+<span class="insignia">TLS · 6 min</span>
+<h2>El certificado ata un nombre a una clave pública.</h2>
+<div class="flujo"><div class="paso"><strong>Cliente</strong><span>El navegador abre portal.norte.example y propone TLS.</span></div><div class="flecha" aria-hidden="true">→</div><div class="paso"><strong>Servidor</strong><span>Presenta su certificado y la cadena hasta una autoridad.</span></div><div class="flecha" aria-hidden="true">→</div><div class="paso"><strong>Verificación</strong><span>El cliente comprueba firma, vigencia y que el nombre coincida.</span></div><div class="flecha" aria-hidden="true">→</div><div class="paso"><strong>Canal</strong><span>Acuerdan claves de sesión y cifran HTTP. Eso es HTTPS.</span></div></div>
+<div class="rejilla dos"><article class="tarjeta"><h3>Qué prueba el certificado</h3><p>Que una autoridad en la que el cliente confía firmó la unión entre portal.norte.example y esa clave pública. TLS 1.3 negocia algoritmos y deriva claves de sesión.</p></article><article class="tarjeta"><h3>Qué no prueba</h3><p>El candado indica canal cifrado hacia ese nombre. Un sitio fraudulento también puede tener certificado válido para su propio dominio.</p></article></div>
+<div class="aviso"><div><strong>Para recordar</strong><p>Si el nombre no coincide o la cadena no llega a una CA de confianza, el cliente tiene que cortar. Aceptar igual anula la autenticación del servidor.</p></div></div>
+</div></section>
+<section class="diapositiva" data-nota="Si preguntan por localStorage, marcá el riesgo: un XSS lee localStorage con más facilidad que una cookie HttpOnly.">
+<div class="contenido">
+<span class="insignia">Sesión · 5 min</span>
+<h2>Después del login, la sesión reemplaza a la contraseña en cada pedido.</h2>
+<div class="rejilla dos"><article class="tarjeta"><h3>Sesión en el servidor</h3><p>Tras autenticar, el servidor crea un identificador aleatorio y lo manda en una cookie. En cada pedido busca esa sesión y recupera la identidad.</p></article><article class="tarjeta"><h3>Cookie</h3><p>HttpOnly impide que un script de la página lea la cookie. Secure la limita a HTTPS. SameSite reduce el envío en pedidos cruzados.</p></article><article class="tarjeta"><h3>Token</h3><p>A veces el cliente presenta un token firmado, por ejemplo un JWT. El servidor verifica la firma y la vigencia. Un JWT habitual va firmado, no cifrado: el contenido se puede leer.</p></article><article class="tarjeta"><h3>Cierre</h3><p>Cerrar sesión implica invalidar el identificador en el servidor. Borrar la cookie del navegador no alcanza si el identificador sigue válido.</p></article></div>
+<div class="aviso"><div><strong>Para recordar</strong><p>Quien obtiene el identificador de sesión puede actuar como esa persona hasta que expire o se revoque.</p></div></div>
+</div></section>
+<section class="diapositiva" data-nota="No pidas que muestren códigos TOTP reales. Alcanza con el flujo: desafío, firma o código, verificación en el servidor.">
+<div class="contenido">
+<span class="insignia">MFA y passkeys · 5 min</span>
+<h2>Un segundo factor y una passkey no prueban lo mismo.</h2>
+<div class="rejilla dos"><article class="tarjeta"><h3>MFA</h3><p>Suma una prueba de otra categoría: algo que tenés, además de la contraseña. TOTP genera un código de corta vida a partir de un secreto compartido. Una llave física firma un desafío.</p></article><article class="tarjeta"><h3>Límites del SMS</h3><p>El código por SMS depende de la red telefónica y del número. Un desvío de línea o un cambio fraudulento de SIM deja pasar ese factor. Sirve más que la contraseña sola; es más débil que TOTP o una llave.</p></article><article class="tarjeta"><h3>Passkey</h3><p>El dispositivo guarda una clave privada. El servidor guarda la pública. En el login, el autenticador firma un desafío. La firma queda atada al origen del sitio, así que un clon de la página no obtiene una firma usable.</p></article><article class="tarjeta"><h3>Recuperación</h3><p>Los códigos de respaldo son de un solo uso y se guardan fuera de línea. Recuperar una cuenta por un canal débil anula el MFA.</p></article></div>
+<div class="aviso"><div><strong>Para recordar</strong><p>MFA reduce el daño de una contraseña filtrada. No reemplaza el hash lento ni el cierre de sesiones abiertas.</p></div></div>
+</div></section>
+<section class="diapositiva" data-nota="Respuestas orientativas: A revela almacenamiento reversible; B revela hash rápido sin salt por usuario; C es el diseño esperable. Dejá 5 minutos de trabajo y 3 de puesta en común.">
+<div class="contenido">
+<span class="insignia">Actividad · 8 min</span>
+<h2>Revisá el alta y el login del Portal Norte.</h2>
+<p class="introduccion">El equipo dejó estas notas ficticias. En el chat o en el cuaderno, marcá qué está mal y qué cambiarías.</p>
+<div class="rejilla tres"><article class="tarjeta alerta"><h3>Nota A</h3><p>Al registrarse, el sistema manda un correo: 'Tu contraseña es rio-azul-17'.</p></article><article class="tarjeta alerta"><h3>Nota B</h3><p>En la tabla usuarios, dos cuentas distintas tienen exactamente el mismo hash SHA-256.</p></article><article class="tarjeta ok"><h3>Nota C</h3><p>El login pide contraseña y un código TOTP. El registro guarda salt y hash Argon2id.</p></article></div>
+<div class="opciones"><button type="button" class="opcion" data-correcta="no" data-mal="Si el sistema puede reenviar la contraseña, la tiene recuperable.">La nota A está bien: el correo llega solo a la persona.</button><button type="button" class="opcion" data-correcta="si" data-ok="Correcto. Sin salt por usuario, hashes iguales delatan entradas iguales. SHA-256 solo además es rápido.">La nota B sugiere que no hay salt, o que se usó el mismo salt y la misma contraseña ficticia.</button><button type="button" class="opcion" data-correcta="no" data-mal="TOTP suma un factor. El almacenamiento sigue necesitando salt y una función lenta.">La nota C es débil porque TOTP reemplaza el hash.</button></div><p class="mensaje" aria-live="polite"></p>
+</div></section>
+<section class="diapositiva" data-nota="Cerrá con identificación, autenticación, autorización y almacenamiento con salt y función lenta.">
+<div class="contenido">
+<span class="insignia">Cierre · 3 min</span>
+<h2>Ticket de salida</h2>
+<div class="rejilla tres"><article class="tarjeta"><h3>Hash y cifrado</h3><p>Una diferencia de uso entre los dos.</p></article><article class="tarjeta"><h3>Salt</h3><p>Qué problema evita en la tabla de usuarios.</p></article><article class="tarjeta"><h3>Passkey</h3><p>Qué queda en el servidor y qué queda en el dispositivo.</p></article></div>
+<div class="aviso"><div><strong>Para recordar</strong><p>Escribí las tres respuestas en el chat, sin datos reales.</p></div></div>
+</div></section>
+  </main>
+
+  <div class="puntos" id="puntos" aria-hidden="true"></div>
+  <button type="button" class="boton-notas" id="botonNotas">Notas</button>
+  <aside class="notas" id="notas">
+    <h3>Notas para el docente</h3>
+    <p id="textoNotas"></p>
+  </aside>
+  <div class="navegacion">
+    <button type="button" id="anterior" aria-label="Diapositiva anterior">← Atrás</button>
+    <button type="button" id="siguiente" aria-label="Diapositiva siguiente">Siguiente →</button>
+  </div>
+
+  <script src="recursos/clase.js"></script>
+</body>
+</html>

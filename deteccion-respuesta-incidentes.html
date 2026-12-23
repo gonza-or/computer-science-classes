@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Clase de 45 minutos sobre logs, monitoreo, malware a nivel conceptual, copias de respaldo, endurecimiento y respuesta a incidentes.">
+  <title>Detección y respuesta a incidentes · Avanzado</title>
+  <link rel="stylesheet" href="recursos/clase-avanzada.css">
+</head>
+<body>
+  <div class="tema">AVANZADO · INCIDENTES</div>
+  <a class="volver" href="ciberseguridad-avanzada.html">← Volver a la sección</a>
+  <div class="progreso" id="progreso" aria-live="polite">1 / 9</div>
+
+  <main class="presentacion" aria-label="Detección y respuesta a incidentes · Avanzado">
+<section class="diapositiva activa" data-nota="Si alguien trae un caso real, pedí que lo anonimice. No se descargan archivos sospechosos.">
+<div class="contenido">
+<div class="portada">
+<div>
+<span class="insignia">Clase 3 de 3 · 45 minutos</span>
+<h1>Detección y respuesta<br>a incidentes</h1>
+<p class="introduccion">Sin registros con hora común, un incidente se reconstruye tarde y mal.</p>
+</div>
+<aside class="tarjeta-portada">
+<p>Detectar es comparar lo que ocurre con lo esperable. Responder es contener, erradicar, recuperar y dejar el proceso mejor que antes.</p>
+<small>El caso del Portal Norte es ficticio. No se analizan equipos reales ni muestras de malware.</small>
+</aside></div>
+<div class="ficha">
+<p><strong>Ciberseguridad avanzada · adultos</strong> · 45 minutos · aula remota</p>
+<p><strong>Objetivos:</strong></p>
+<ul><li>Definir qué registrar, cómo conservar logs y para qué sirve el monitoreo.</li><li>Describir comportamientos de malware a nivel conceptual y señales de detección.</li><li>Explicar copias de respaldo y endurecimiento como medidas de impacto y de superficie.</li><li>Ordenar las fases de respuesta a un incidente.</li></ul>
+<p><strong>Contenidos:</strong></p>
+<ul><li>Logs, retención e integridad de registros.</li><li>Monitoreo y alertas con dueño.</li><li>Malware: comportamientos y detección conceptual.</li><li>Copias de respaldo, endurecimiento y fases de respuesta.</li></ul>
+<p>Material propio. No es material oficial de ANEP, Ceibal ni BIOS. Los ejemplos son ficticios. No se usan contraseñas reales ni sistemas reales.</p>
+</div>
+</div></section>
+<section class="diapositiva" data-nota="Las direcciones 203.0.113.0/24 son de documentación. El extracto es ficticio. Pedí qué falta: todavía no sabemos si el login de las 02:16 era esperable.">
+<div class="contenido">
+<span class="insignia">Logs · 5 min</span>
+<h2>Un log sirve si tiene tiempo, actor, origen y evento.</h2>
+<code class="codigo">2026-04-12T02:16:04Z portal-norte auth ok user=ana.rios src=203.0.113.40
+2026-04-12T02:18:11Z portal-norte perfil cambio=correo user=ana.rios
+2026-04-12T02:40:55Z portal-norte export padron filas=412 user=ana.rios</code>
+<div class="rejilla dos"><article class="tarjeta"><h3>Qué registrar</h3><ul><li>Autenticaciones fallidas y exitosas</li><li>Cambios de privilegio y de correo de recuperación</li><li>Acceso a datos sensibles</li><li>Cambios de configuración y de reglas de firewall</li></ul></article><article class="tarjeta"><h3>Condiciones para usarlo</h3><ul><li>Relojes sincronizados con NTP</li><li>Copia fuera del equipo que genera el log</li><li>Retención definida</li><li>Acceso de lectura restringido: el log puede tener datos personales</li></ul></article></div>
+<div class="aviso"><div><strong>Para recordar</strong><p>Si el único log está en el servidor comprometido, hay que asumir que pudo alterarse. Por eso se envía a un sistema aparte.</p></div></div>
+</div></section>
+<section class="diapositiva" data-nota="Preguntá quién atendería a las 02:16 un login exitoso después de 18 fallos. Si nadie, el monitoreo no está cerrado.">
+<div class="contenido">
+<span class="insignia">Monitoreo · 5 min</span>
+<h2>Monitorear es comparar la señal con una línea de base.</h2>
+<p class="definicion"><strong>Monitoreo:</strong> observar métricas y logs de forma continua. <strong>Alerta:</strong> un umbral que alguien tiene que atender. Sin destinatario y sin acción, la alerta es ruido.</p>
+<div class="rejilla dos"><article class="tarjeta"><h3>Señales útiles</h3><ul><li>Muchos fallos de login en poco tiempo</li><li>Un servicio nuevo escuchando</li><li>Una exportación masiva fuera de horario</li><li>Un certificado próximo a vencer</li></ul></article><article class="tarjeta"><h3>Falsos positivos</h3><p>Una alerta sin incidente. Si se disparan de más, el equipo deja de mirarlas. El umbral se ajusta con la línea de base del Portal Norte, no con un número copiado de otro lado.</p></article></div>
+<div class="aviso"><div><strong>Para recordar</strong><p>Detectar tarde suele ser un problema de registro o de dueño de la alerta, no de falta de una herramienta nueva.</p></div></div>
+</div></section>
+<section class="diapositiva" data-nota="Si preguntan cómo se escribe o se esconde, volvé a comportamiento y defensa. No hay laboratorio de muestras.">
+<div class="contenido">
+<span class="insignia">Malware · 5 min</span>
+<h2>El malware se describe por lo que hace en el equipo y en la red.</h2>
+<div class="flujo"><div class="paso"><strong>Entrada</strong><span>Adjunto, credencial robada o servicio expuesto.</span></div><div class="flecha" aria-hidden="true">→</div><div class="paso"><strong>Persistencia</strong><span>Queda después de reiniciar.</span></div><div class="flecha" aria-hidden="true">→</div><div class="paso"><strong>Privilegio</strong><span>Pasa de usuario común a más permisos.</span></div><div class="flecha" aria-hidden="true">→</div><div class="paso"><strong>Movimiento</strong><span>Usa la red interna hacia otros equipos.</span></div><div class="flecha" aria-hidden="true">→</div><div class="paso"><strong>Acción</strong><span>Robo de datos, cifrado de archivos u otro uso del equipo.</span></div></div>
+<div class="rejilla dos"><article class="tarjeta"><h3>Señales</h3><p>Proceso desconocido, conexión saliente rara, archivos que cambian de extensión en masa, cuenta que inicia sesión fuera de horario.</p></article><article class="tarjeta"><h3>Límite de esta clase</h3><p>Miramos comportamiento y detección. No se analiza una muestra, no se reproduce el código y no se practica ocultamiento.</p></article></div>
+<div class="aviso"><div><strong>Para recordar</strong><p>Un antivirus suma una capa. No reemplaza parches, mínimo privilegio ni copias de respaldo fuera del equipo.</p></div></div>
+</div></section>
+<section class="diapositiva" data-nota="Relacioná con ransomware solo a nivel de impacto: archivos cifrados y copias alcanzables. No describas el binario.">
+<div class="contenido">
+<span class="insignia">Respaldos · 5 min</span>
+<h2>Una copia en el mismo servidor no sobrevive al cifrado de ese disco.</h2>
+<div class="rejilla dos"><article class="tarjeta"><h3>3-2-1</h3><p>Tres copias, en dos tipos de medio, una fuera del sitio. El número ordena la conversación; lo que importa es que un solo incidente no borre todas.</p></article><article class="tarjeta"><h3>Restauración</h3><p>Hay que probarla. Un respaldo que nunca se restauró es una hipótesis. El tiempo de restauración también se mide: un padrón que vuelve en cuatro días no cubre la operación.</p></article><article class="tarjeta"><h3>Versiones</h3><p>Si el cifrado ocurre y después corre la copia, la última versión también queda cifrada. Hace falta una versión anterior.</p></article><article class="tarjeta"><h3>Cuentas</h3><p>Las copias se escriben y se leen con cuentas distintas a las de producción. Si la aplicación puede borrar el respaldo, el respaldo no está separado.</p></article></div>
+<div class="aviso"><div><strong>Para recordar</strong><p>El respaldo cubre disponibilidad e integridad de los datos. No reemplaza la investigación de cómo entraron.</p></div></div>
+</div></section>
+<section class="diapositiva" data-nota="Pedí una medida de la clase 2 y una de esta: por ejemplo, sacar 3306 de Internet y activar MFA en el panel.">
+<div class="contenido">
+<span class="insignia">Endurecimiento · 4 min</span>
+<h2>Endurecer es dejar menos servicio, menos cuenta y menos permiso.</h2>
+<div class="rejilla dos"><article class="tarjeta"><h3>Sistema y servicios</h3><ul><li>Instalar solo lo necesario</li><li>Actualizar sistema, servicios y dependencias</li><li>Cerrar puertos y cuentas sin uso</li><li>Cambiar valores por defecto: usuarios, rutas, banners</li></ul></article><article class="tarjeta"><h3>Accesos</h3><ul><li>MFA en paneles y acceso remoto</li><li>SSH fuera de Internet</li><li>Cuentas nominadas, no compartidas</li><li>Registro de cambios de configuración</li></ul></article></div>
+<div class="aviso"><div><strong>Para recordar</strong><p>Cada medida baja superficie o impacto. Un checklist sin dueño no endurece nada.</p></div></div>
+</div></section>
+<section class="diapositiva" data-nota="Usá el orden de NIST SP 800-61 como referencia de trabajo, sin presentarlo como norma de ANEP. Preguntá por qué reinstalar primero complica el análisis.">
+<div class="contenido">
+<span class="insignia">Respuesta · 6 min</span>
+<h2>La respuesta tiene fases. El orden evita perder evidencia y reabrir el incidente.</h2>
+<div class="capas"><div class="capa"><strong>1. Preparación</strong><span>Inventario, contactos, copias, umbrales y un procedimiento escrito antes del incidente.</span></div><div class="capa"><strong>2. Detección y análisis</strong><span>Confirmar que hay incidente, alcance, sistemas tocados y evidencia disponible.</span></div><div class="capa"><strong>3. Contención</strong><span>Limitar el daño: aislar un equipo, revocar sesiones, deshabilitar una cuenta.</span></div><div class="capa"><strong>4. Erradicación</strong><span>Sacar la causa: credencial, malware, regla abierta, versión vulnerable.</span></div><div class="capa"><strong>5. Recuperación</strong><span>Volver a operar desde un estado conocido, con monitoreo reforzado.</span></div><div class="capa"><strong>6. Lecciones</strong><span>Qué falló en detección o en proceso, y qué se cambia en preparación.</span></div></div>
+<div class="aviso"><div><strong>Para recordar</strong><p>Contener no es lo mismo que borrar rastros. Si hace falta investigar, se preservan logs y discos antes de reinstalar.</p></div></div>
+</div></section>
+<section class="diapositiva" data-nota="Respuestas: alerta por fallos seguidos de éxito y cambio de correo; revocar sesión y cuenta; la copia estaba en el mismo servidor y sin versión anterior útil; MFA, umbral de login y 3-2-1. Cinco minutos de trabajo.">
+<div class="contenido">
+<span class="insignia">Actividad · 8 min</span>
+<h2>Ordená el incidente ficticio del Portal Norte.</h2>
+<p class="introduccion">02:14 dieciocho fallos de login de ana.rios desde 203.0.113.40. 02:16 login exitoso. 02:18 cambia el correo de recuperación. 02:40 exporta el padrón. 03:05 la copia que estaba en el mismo servidor aparece cifrada.</p>
+<div class="rejilla dos"><article class="tarjeta"><h3>Detección</h3><p>¿Qué alerta tendría que haber saltado a las 02:16?</p></article><article class="tarjeta"><h3>Contención</h3><p>¿Qué se revoca o se aísla primero?</p></article><article class="tarjeta"><h3>Respaldo</h3><p>¿Por qué esa copia no alcanzó?</p></article><article class="tarjeta"><h3>Lecciones</h3><p>¿Qué cambia en preparación?</p></article></div>
+<div class="opciones"><button type="button" class="opcion" data-correcta="no" data-mal="Sin evidencia no se sabe el alcance. Primero se contiene y se preserva.">Reinstalar a las 02:20 y seguir, sin guardar logs.</button><button type="button" class="opcion" data-correcta="si" data-ok="Correcto. Contención, evidencia y una copia que el cifrado del servidor no alcanza.">Revocar sesiones de ana.rios, deshabilitar la cuenta, preservar logs y restaurar desde una copia fuera del servidor.</button><button type="button" class="opcion" data-correcta="no" data-mal="La cuenta sigue activa y las sesiones también. La contención no espera.">Esperar al lunes porque el padrón ya se exportó.</button></div><p class="mensaje" aria-live="polite"></p>
+</div></section>
+<section class="diapositiva" data-nota="Cerrá con registro, copia fuera del equipo y el orden de las fases.">
+<div class="contenido">
+<span class="insignia">Cierre · 3 min</span>
+<h2>Ticket de salida</h2>
+<div class="rejilla tres"><article class="tarjeta"><h3>Un log</h3><p>Un evento que el Portal Norte tiene que registrar.</p></article><article class="tarjeta"><h3>Una medida</h3><p>Endurecimiento o respaldo, con el motivo.</p></article><article class="tarjeta"><h3>Las fases</h3><p>Nombralas en orden, de preparación a lecciones.</p></article></div>
+<div class="aviso"><div><strong>Para recordar</strong><p>Tres líneas en el chat. Sin datos de sistemas reales.</p></div></div>
+</div></section>
+  </main>
+
+  <div class="puntos" id="puntos" aria-hidden="true"></div>
+  <button type="button" class="boton-notas" id="botonNotas">Notas</button>
+  <aside class="notas" id="notas">
+    <h3>Notas para el docente</h3>
+    <p id="textoNotas"></p>
+  </aside>
+  <div class="navegacion">
+    <button type="button" id="anterior" aria-label="Diapositiva anterior">← Atrás</button>
+    <button type="button" id="siguiente" aria-label="Diapositiva siguiente">Siguiente →</button>
+  </div>
+
+  <script src="recursos/clase.js"></script>
+</body>
+</html>
