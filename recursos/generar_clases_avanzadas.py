@@ -243,7 +243,7 @@ def portada(nivel, duracion, insignia, titulo, texto, destacado, detalle, objeti
 
 
 AVISO_FICHA = (
-    "Material propio. No es material oficial de ANEP, Ceibal ni BIOS. "
+    "Material propio. "
     "Los ejemplos son ficticios. No se usan contraseñas reales ni sistemas reales."
 )
 
@@ -697,7 +697,7 @@ CLASES.append({
                 {"titulo": "6. Lecciones", "texto": "Qué falló en detección o en proceso, y qué se cambia en preparación."},
             ],
             "aviso": "Contener no es lo mismo que borrar rastros. Si hace falta investigar, se preservan logs y discos antes de reinstalar.",
-            "nota": "Usá el orden de NIST SP 800-61 como referencia de trabajo, sin presentarlo como norma de ANEP. Preguntá por qué reinstalar primero complica el análisis.",
+            "nota": "Usá el orden de NIST SP 800-61 como referencia de trabajo. Preguntá por qué reinstalar primero complica el análisis.",
         },
         {
             "tipo": "contenido",
