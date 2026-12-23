@@ -1,0 +1,54 @@
+/* Ficha curricular mínima para no rediseñar las clases que ya existían. */
+.ficha-boton {
+  position: fixed;
+  right: 12px;
+  top: 48px;
+  z-index: 80;
+  border: 1px solid #30363d;
+  background: #161b22;
+  color: #f0f6fc;
+  border-radius: 10px;
+  padding: 0.45rem 0.7rem;
+  font: 700 0.78rem Arial, Helvetica, sans-serif;
+  cursor: pointer;
+}
+
+.ficha-panel {
+  position: fixed;
+  right: 12px;
+  top: 88px;
+  z-index: 80;
+  width: min(420px, calc(100vw - 24px));
+  max-height: 60vh;
+  overflow: auto;
+  background: #ffffff;
+  color: #172033;
+  border: 2px solid #3d6df2;
+  border-radius: 14px;
+  padding: 14px 16px;
+  font: 600 0.88rem/1.4 Arial, Helvetica, sans-serif;
+  display: none;
+}
+
+.ficha-panel.abierta {
+  display: block;
+}
+
+.ficha-panel h2 {
+  font-size: 1rem;
+  margin-bottom: 0.4rem;
+}
+
+.ficha-panel p,
+.ficha-panel li {
+  margin: 0.25rem 0;
+}
+
+.ficha-panel ul {
+  padding-left: 1.1rem;
+}
+
+.ficha-panel a {
+  color: #3d6df2;
+  font-weight: 800;
+}

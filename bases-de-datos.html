@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Clase de 45 minutos sobre organización, diseño y consulta de bases de datos sencillas.">
+  <title>Bases de datos sencillas · 9.º</title>
+  <link rel="stylesheet" href="recursos/clase.css">
+</head>
+<body>
+  <div class="tema">9.º · DATOS</div>
+  <a class="volver" href="nivel-9.html">← Volver al grado</a>
+  <div class="progreso" id="progreso" aria-live="polite">1 / 6</div>
+
+  <main class="presentacion" aria-label="Bases de datos sencillas · 9.º">
+<section class="diapositiva activa" data-nota="En 7.º y 8.º las bases aparecían más como concepto o como contenido de DGES. En 9.º el criterio pide diseñarlas e implementarlas.">
+<div class="contenido">
+<div class="portada">
+<div>
+<span class="insignia">Clase de 45 minutos</span>
+<h1>Bases de datos<br><span class='azul'>sencillas</span></h1>
+<p class="introduccion">En 9.º la información no solo se recolecta: se modela, se guarda y se consulta para resolver un problema.</p>
+</div>
+<aside class="tarjeta-portada">
+<div class="grande">🗄️</div>
+<p>Una base de datos organiza registros para poder buscarlos, actualizarlos y usarlos.</p>
+<small>Hoy diseñamos una base chica en el cuaderno. No hace falta un motor profesional.</small>
+</aside></div>
+<div class="ficha">
+<p><strong>9.º · Tramo 6 · énfasis en programación</strong> · 45 minutos · aula remota</p>
+<p><strong>Competencia:</strong> CE6.6. Reconoce la aplicación y funcionamiento de las bases de datos, la organización, procesamiento y administración de la información presente en el mundo y en la vida cotidiana, y lo aplica en el modelado y solución de problemas.</p>
+<p><strong>Contenidos:</strong></p>
+<ul><li>Recolección, almacenamiento de información, procesamiento de datos y visualización aplicado a proyectos.</li></ul>
+<p><strong>Criterios de logro:</strong></p>
+<ul><li>Reconoce cómo se organiza, procesa y administra la información digital presente en el mundo y en la vida cotidiana.</li><li>Identifica y analiza el uso de base de datos en su entorno.</li><li>Diseña e implementa bases de datos sencillas, modelando los objetos de la realidad y manipulando datos almacenados digitalmente.</li></ul>
+</div>
+</div></section>
+<section class="diapositiva" data-nota="Pedí que identifiquen qué se guarda en uno de esos casos.">
+<div class="contenido">
+<span class="insignia">Entorno · 6 min</span>
+<h2>Las bases de datos<br>ya están en la <span class='violeta'>vida diaria</span>.</h2>
+<div class="rejilla tres"><article class="tarjeta"><h3>Liceo</h3><p>Lista de estudiantes, notas, asistencias.</p></article><article class="tarjeta"><h3>Biblioteca</h3><p>Libros, préstamos, devoluciones.</p></article><article class="tarjeta"><h3>Juego</h3><p>Usuarios, puntajes, partidas.</p></article></div>
+</div></section>
+<section class="diapositiva" data-nota="No hace falta la palabra 'atributo' si el grupo entiende campo y registro. Si aparece, explicala.">
+<div class="contenido">
+<span class="insignia">Modelo · 8 min</span>
+<h2>Modelar es decidir<br>qué objetos y datos <span class='naranja'>importan</span>.</h2>
+<table class="tabla">
+<tr>
+<th>Campo</th>
+<th>Ejemplo</th>
+</tr>
+<tr>
+<td>id</td>
+<td>1</td>
+</tr>
+<tr>
+<td>titulo</td>
+<td>Cien años de soledad</td>
+</tr>
+<tr>
+<td>autor</td>
+<td>García Márquez</td>
+</tr>
+<tr>
+<td>disponible</td>
+<td>sí</td>
+</tr>
+</table>
+<div class="aviso"><span>💡</span><div><strong>Para recordar:</strong><p>Cada fila es un registro. Cada columna es un dato de ese registro.</p></div></div>
+</div></section>
+<section class="diapositiva" data-nota="Usá el ejemplo de prestar el libro 1: disponible pasa a no.">
+<div class="contenido">
+<span class="insignia">Operaciones · 7 min</span>
+<h2>Con los datos se puede<br><span class='azul'>hacer</span> algo.</h2>
+<div class="rejilla cuatro"><article class="tarjeta"><h3>Alta</h3><p>Agregar un libro.</p></article><article class="tarjeta"><h3>Consulta</h3><p>Buscar los disponibles.</p></article><article class="tarjeta"><h3>Cambio</h3><p>Marcar un préstamo.</p></article><article class="tarjeta"><h3>Baja</h3><p>Sacar un registro que ya no va.</p></article></div>
+</div></section>
+<section class="diapositiva" data-nota="Si hay planilla, pueden armar 5 filas ficticias. Si no, en el cuaderno.">
+<div class="contenido">
+<span class="insignia">Actividad · 12 min</span>
+<h2>Diseñá la base del<br><span class='verde'>proyecto de riego</span>.</h2>
+<p class="introduccion">Hay que guardar lecturas de humedad del patio.</p>
+<div class="rejilla dos"><article class="tarjeta"><h3>Campos posibles</h3><p>fecha, hora, humedad, lugar.</p></article><article class="tarjeta"><h3>Consulta útil</h3><p>Mostrar las lecturas con humedad menor que 30.</p></article><article class="tarjeta"><h3>Proceso</h3><p>Calcular el promedio del día.</p></article><article class="tarjeta"><h3>Visualización</h3><p>Tabla o gráfico por hora.</p></article></div>
+</div></section>
+<section class="diapositiva" data-nota="Cerrá con los tres criterios de CE6.6.">
+<div class="contenido">
+<span class="insignia">Cierre · 5 min</span>
+<h2>Una base sirve si<br>después se puede <span class='verde'>consultar</span>.</h2>
+<div class="aviso"><span>💡</span><div><strong>Para recordar:</strong><p>Ticket: un uso cotidiano de bases de datos y los campos de tu diseño.</p></div></div>
+</div></section>
+  </main>
+
+  <div class="puntos" id="puntos" aria-hidden="true"></div>
+  <button type="button" class="boton-notas" id="botonNotas">Notas</button>
+  <aside class="notas" id="notas">
+    <h3>Notas para el docente</h3>
+    <p id="textoNotas"></p>
+  </aside>
+  <div class="navegacion">
+    <button type="button" id="anterior" aria-label="Diapositiva anterior">← Atrás</button>
+    <button type="button" id="siguiente" aria-label="Diapositiva siguiente">Siguiente →</button>
+  </div>
+
+  <script src="recursos/clase.js"></script>
+</body>
+</html>

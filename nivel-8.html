@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Clases de Ciencias de la Computación para 8.º: tecnología, dispositivos y datos."
+    />
+    <title>8.º · Clases de Informática</title>
+    <style>
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      body {
+        min-height: 100vh;
+        font-family: Arial, Helvetica, sans-serif;
+        background: #0d1117;
+        color: #f0f6fc;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+      }
+      .contenedor { width: 100%; max-width: 900px; text-align: center; }
+      h1 { font-size: 2rem; margin-bottom: 10px; }
+      .introduccion, .aviso {
+        color: #8b949e;
+        max-width: 720px;
+        margin: 0 auto 16px;
+        line-height: 1.55;
+      }
+      .aviso { font-size: 0.95rem; margin-bottom: 24px; }
+      .volver {
+        display: inline-block;
+        margin-bottom: 18px;
+        color: #58a6ff;
+        text-decoration: none;
+        font-weight: 700;
+      }
+      .clases {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+      }
+      .clase {
+        background: #161b22;
+        border: 1px solid #30363d;
+        border-radius: 14px;
+        padding: 28px 20px;
+        color: inherit;
+        text-decoration: none;
+        transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+      }
+      .clase:hover, .clase:focus-visible {
+        transform: translateY(-4px);
+        border-color: #58a6ff;
+        background: #1c2128;
+        outline: none;
+      }
+      .icon { font-size: 2.2rem; margin-bottom: 12px; }
+      .clase h2 { font-size: 1.15rem; margin-bottom: 8px; }
+      .clase p { color: #8b949e; font-size: 0.92rem; }
+      footer { margin-top: 30px; color: #6e7681; font-size: 0.85rem; }
+      @media (max-width: 600px) {
+        .clases { grid-template-columns: 1fr; }
+        h1 { font-size: 1.6rem; }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="contenedor">
+      <a class="volver" href="index.html">← Elegir otro grado</a>
+      <h1>8.º · Tramo 5</h1>
+      <p class="introduccion">
+        Énfasis en tecnología: dispositivos digitales y analógicos que
+        recolectan datos para reconocer y modificar el entorno.
+      </p>
+      <p class="aviso">
+        Material propio. No es material oficial de ANEP, Ceibal ni BIOS.
+        Las clases nuevas están pensadas para un bloque remoto de 45 minutos.
+      </p>
+
+      <section class="clases" aria-label="Clases de 8.º">
+        <a class="clase" href="ciberseguridad.html">
+          <div class="icon">🔐</div>
+          <h2>Ciberseguridad cotidiana</h2>
+          <p>Credenciales, autenticación, phishing y ransomware.</p>
+        </a>
+        <a class="clase" href="fuentes-y-licencias.html">
+          <div class="icon">©️</div>
+          <h2>Fuentes, autoría y licencias</h2>
+          <p>Validez de la información, derecho de autor y Creative Commons.</p>
+        </a>
+        <a class="clase" href="redes-y-cliente-servidor.html">
+          <div class="icon">🌐</div>
+          <h2>Redes y cliente-servidor</h2>
+          <p>Redes cableadas e inalámbricas, sistema operativo y transmisión de datos.</p>
+        </a>
+        <a class="clase" href="sensores-y-datos.html">
+          <div class="icon">📡</div>
+          <h2>Sensores, formularios y datos</h2>
+          <p>Recolección activa y pasiva, procesamiento y visualización.</p>
+        </a>
+        <a class="clase" href="placas-sensores-actuadores.html">
+          <div class="icon">🔌</div>
+          <h2>Placas, sensores y actuadores</h2>
+          <p>Dispositivos, robótica educativa y decisiones con sentido ético.</p>
+        </a>
+        <a class="clase" href="rebelion-de-robots.html">
+          <div class="icon">🤖</div>
+          <h2>¿Sobrevivirías a una rebelión de robots?</h2>
+          <p>Sensores, actuadores, algoritmos y decisiones seguras. Dura 30 minutos; se puede completar el bloque de 45 con puesta en común.</p>
+        </a>
+        <a class="clase" href="de-bloques-a-texto.html">
+          <div class="icon">⌨️</div>
+          <h2>De bloques a texto</h2>
+          <p>Pasaje a programación textual, lógica booleana y estructuras anidadas.</p>
+        </a>
+        <a class="clase" href="iot-ia-etica.html">
+          <div class="icon">🏠</div>
+          <h2>Internet de las cosas, IA y ética</h2>
+          <p>Algoritmos en la vida cotidiana, tecnologías emergentes e impacto ético.</p>
+        </a>
+      </section>
+
+      <footer><span id="anio"></span> · 8.º · Clases de Informática</footer>
+    </main>
+    <script>
+      document.getElementById("anio").textContent = new Date().getFullYear();
+    </script>
+  </body>
+</html>

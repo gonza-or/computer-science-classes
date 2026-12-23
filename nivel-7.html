@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Clases de Ciencias de la Computación para 7.º: alfabetización y ciudadanía digital."
+    />
+    <title>7.º · Clases de Informática</title>
+    <style>
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      body {
+        min-height: 100vh;
+        font-family: Arial, Helvetica, sans-serif;
+        background: #0d1117;
+        color: #f0f6fc;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+      }
+      .contenedor { width: 100%; max-width: 900px; text-align: center; }
+      h1 { font-size: 2rem; margin-bottom: 10px; }
+      .introduccion, .aviso {
+        color: #8b949e;
+        max-width: 720px;
+        margin: 0 auto 16px;
+        line-height: 1.55;
+      }
+      .aviso { font-size: 0.95rem; margin-bottom: 24px; }
+      .volver {
+        display: inline-block;
+        margin-bottom: 18px;
+        color: #58a6ff;
+        text-decoration: none;
+        font-weight: 700;
+      }
+      .clases {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+      }
+      .clase {
+        background: #161b22;
+        border: 1px solid #30363d;
+        border-radius: 14px;
+        padding: 28px 20px;
+        color: inherit;
+        text-decoration: none;
+        transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+      }
+      .clase:hover, .clase:focus-visible {
+        transform: translateY(-4px);
+        border-color: #58a6ff;
+        background: #1c2128;
+        outline: none;
+      }
+      .icon { font-size: 2.2rem; margin-bottom: 12px; }
+      .clase h2 { font-size: 1.15rem; margin-bottom: 8px; }
+      .clase p { color: #8b949e; font-size: 0.92rem; }
+      footer { margin-top: 30px; color: #6e7681; font-size: 0.85rem; }
+      @media (max-width: 600px) {
+        .clases { grid-template-columns: 1fr; }
+        h1 { font-size: 1.6rem; }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="contenedor">
+      <a class="volver" href="index.html">← Elegir otro grado</a>
+      <h1>7.º · Tramo 5</h1>
+      <p class="introduccion">
+        Énfasis en alfabetización y ciudadanía digital. Las clases trabajan
+        contenidos y criterios de logro del programa de Ciencias de la
+        Computación para este grado.
+      </p>
+      <p class="aviso">
+        Material propio. No es material oficial de ANEP, Ceibal ni BIOS.
+        Varias clases están pensadas para un bloque remoto de 45 minutos.
+      </p>
+
+      <section class="clases" aria-label="Clases de 7.º">
+        <a class="clase" href="identidad-huella-digital.html">
+          <div class="icon">🪪</div>
+          <h2>Identidad y huella digital</h2>
+          <p>Datos personales, información pública y privada, y rastros que dejamos en línea.</p>
+        </a>
+        <a class="clase" href="redes-bienestar-navegacion.html">
+          <div class="icon">🛡️</div>
+          <h2>Redes, bienestar y navegación</h2>
+          <p>Uso seguro de redes, tiempo en pantalla, https y cuidados frente a riesgos.</p>
+        </a>
+        <a class="clase" href="contenidos-y-autoria.html">
+          <div class="icon">🔎</div>
+          <h2>Contenidos y autoría</h2>
+          <p>Credibilidad, formatos accesibles, citas y referencias de fuentes.</p>
+        </a>
+        <a class="clase" href="computadora-e-internet.html">
+          <div class="icon">💻</div>
+          <h2>Computadora e Internet</h2>
+          <p>Hardware, software, sistema operativo, IP, DNS y cómo viaja la información.</p>
+        </a>
+        <a class="clase" href="AI.html">
+          <div class="icon">🤖</div>
+          <h2>Introducción a la IA</h2>
+          <p>Qué es la inteligencia artificial, cómo aprende y cómo usarla con criterio.</p>
+        </a>
+        <a class="clase" href="AI%20PROMPTS.html">
+          <div class="icon">💬</div>
+          <h2>Prompts de IA</h2>
+          <p>Cómo escribir pedidos claros y aprovechar la IA para aprender mejor.</p>
+        </a>
+        <a class="clase" href="algoritmos-busqueda-impacto.html">
+          <div class="icon">📚</div>
+          <h2>Algoritmos, búsqueda e impacto</h2>
+          <p>Búsqueda, ordenamiento, motores de Internet, obsolescencia y ambiente.</p>
+        </a>
+        <a class="clase" href="scratch.html">
+          <div class="icon">🧩</div>
+          <h2>Programar con Scratch</h2>
+          <p>Primeros pasos en la programación creando proyectos con bloques.</p>
+        </a>
+        <a class="clase" href="flowchart.html">
+          <div class="icon">🔀</div>
+          <h2>Diagramas de flujo</h2>
+          <p>Cómo representar algoritmos paso a paso antes de programarlos.</p>
+        </a>
+        <a class="clase" href="operadores-logicos.html">
+          <div class="icon">🔣</div>
+          <h2>Operadores lógicos</h2>
+          <p>Cómo combinar condiciones con Y, O y NO para tomar decisiones.</p>
+        </a>
+        <a class="clase" href="condiciones-y-decisiones.html">
+          <div class="icon">🚦</div>
+          <h2>De la condición a la decisión</h2>
+          <p>Condiciones, diagramas de flujo y pruebas. Está armada en 90 minutos: se puede partir en dos bloques de 45.</p>
+        </a>
+        <a class="clase" href="datos-y-representacion.html">
+          <div class="icon">🔢</div>
+          <h2>Datos y representación</h2>
+          <p>Entrada, proceso, salida, píxeles, vectores y código ASCII.</p>
+        </a>
+      </section>
+
+      <footer><span id="anio"></span> · 7.º · Clases de Informática</footer>
+    </main>
+    <script>
+      document.getElementById("anio").textContent = new Date().getFullYear();
+    </script>
+  </body>
+</html>
