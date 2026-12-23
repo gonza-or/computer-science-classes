@@ -80,12 +80,15 @@ def html_diapositiva(diapo, primera):
         partes.append("<div>")
         partes.append('<span class="insignia">' + diapo["insignia"] + "</span>")
         partes.append("<h1>" + diapo["titulo"] + "</h1>")
-        partes.append('<p class="introduccion">' + diapo["texto"] + "</p>")
+        if diapo["texto"]:
+            partes.append('<p class="introduccion">' + diapo["texto"] + "</p>")
         partes.append("</div>")
         partes.append('<aside class="tarjeta-portada">')
         partes.append('<div class="grande">' + diapo["icono"] + "</div>")
-        partes.append("<p>" + diapo["destacado"] + "</p>")
-        partes.append("<small>" + diapo["detalle"] + "</small>")
+        if diapo["destacado"]:
+            partes.append("<p>" + diapo["destacado"] + "</p>")
+        if diapo["detalle"]:
+            partes.append("<small>" + diapo["detalle"] + "</small>")
         partes.append("</aside></div>")
         partes.append('<div class="ficha">')
         partes.append("<p><strong>" + diapo["grado"] + "</strong> · " + diapo["duracion"] + "</p>")
@@ -98,8 +101,9 @@ def html_diapositiva(diapo, primera):
     else:
         if "insignia" in diapo:
             partes.append('<span class="insignia">' + diapo["insignia"] + "</span>")
-        partes.append("<h2>" + diapo["titulo"] + "</h2>")
-        if "texto" in diapo:
+        if diapo.get("titulo"):
+            partes.append("<h2>" + diapo["titulo"] + "</h2>")
+        if diapo.get("texto"):
             partes.append('<p class="introduccion">' + diapo["texto"] + "</p>")
         if "tarjetas" in diapo:
             partes.append(html_tarjetas(diapo["tarjetas"], diapo.get("columnas", 2)))
@@ -225,9 +229,9 @@ CLASES.append({
             "45 minutos · aula remota",
             "Clase de 45 minutos",
             "Identidad y<br><span class='azul'>huella digital</span>",
-            "Lo que publicamos, aceptamos y compartimos deja rastros. Hoy vamos a reconocer cuáles son y cómo cuidar los datos personales.",
+            "Lo que publicamos, aceptamos y compartimos deja rastros.",
             "🪪",
-            "La identidad digital no es solo un usuario: se arma con datos, fotos, permisos e interacciones.",
+            "La identidad digital se arma con datos, fotos, permisos e interacciones.",
             "Material propio para trabajar en clase. No reemplaza el programa oficial.",
             "CE5.1. Reconoce algunos aspectos del uso crítico, seguro y respetuoso de los espacios digitales y de las tecnologías de la información, para el trabajo, el ocio y la comunicación.",
             [
@@ -318,7 +322,6 @@ CLASES.append({
         {
             "tipo": "contenido",
             "insignia": "Cierre · 2 min",
-            "titulo": "Cuidar los datos es parte<br>de la <span class='verde'>ciudadanía digital</span>.",
             "columnas": 3,
             "tarjetas": [
                 {"titulo": "Identidad", "texto": "Se construye con lo que mostramos y con lo que otras personas ven."},
@@ -345,7 +348,7 @@ CLASES.append({
             "Redes, bienestar<br>y <span class='azul'>navegación</span>",
             "Usar espacios digitales también implica cuidarse, respetar a otras personas y revisar por dónde navegamos.",
             "🛡️",
-            "La seguridad no es desconfiar de todo: es saber qué mirar antes de entrar, publicar o responder.",
+            "La seguridad es saber qué mirar antes de entrar, publicar o responder.",
             "Los ejemplos de riesgos se trabajan con cuidado y sin pedir relatos personales.",
             "CE5.1. Reconoce algunos aspectos del uso crítico, seguro y respetuoso de los espacios digitales y de las tecnologías de la información, para el trabajo, el ocio y la comunicación.",
             [
@@ -376,7 +379,7 @@ CLASES.append({
             "tipo": "contenido",
             "insignia": "Riesgos · 8 min",
             "titulo": "Nombrar el riesgo ayuda<br>a <span class='rojo'>pedir ayuda</span>.",
-            "texto": "Estos nombres aparecen en el programa. Se trabajan como situaciones a reconocer, no como historias para contar en público.",
+            "texto": "Se trabajan como situaciones a reconocer, no como historias para contar en público.",
             "columnas": 2,
             "tarjetas": [
                 {"titulo": "Ciberbullying", "texto": "Acoso reiterado por medios digitales. No es un chiste si la otra persona no puede cortarlo."},
@@ -427,7 +430,6 @@ CLASES.append({
         {
             "tipo": "contenido",
             "insignia": "Cierre · 4 min",
-            "titulo": "Usar redes también es<br><span class='verde'>cuidar y respetar</span>.",
             "aviso": "Ticket: una regla de netiqueta, una señal para validar un sitio y una pregunta sobre el tiempo en pantalla.",
             "columnas": 3,
             "tarjetas": [
@@ -533,7 +535,6 @@ CLASES.append({
         {
             "tipo": "contenido",
             "insignia": "Cierre · 4 min",
-            "titulo": "Comunicar bien es<br>elegir, ordenar y <span class='verde'>citar</span>.",
             "aviso": "Ticket: una pregunta para revisar un contenido y un ejemplo de crédito.",
             "nota": "Cerrá con los dos criterios: presentar con formato pertinente e incorporar citas y fuentes confiables.",
         },
@@ -552,10 +553,10 @@ CLASES.append({
             "45 minutos · aula remota",
             "Clase de 45 minutos",
             "Computadora<br>e <span class='azul'>Internet</span>",
-            "Para usar tecnología con criterio hace falta entender, en términos simples, qué hay adentro y cómo viaja la información.",
+            "",
             "💻",
             "Una computadora recibe datos, los procesa, los guarda y entrega resultados.",
-            "Hoy miramos piezas, programas y el camino de un mensaje en la red.",
+            "",
             "CE5.3. Comprende y analiza el funcionamiento de las computadoras, reconoce los distintos componentes y sus funcionalidades, identifica cómo se procesan datos e intercambia información en las redes informáticas.",
             [
                 "Componentes, diferencias e interacción entre software y hardware.",
@@ -637,7 +638,6 @@ CLASES.append({
         {
             "tipo": "contenido",
             "insignia": "Cierre · 4 min",
-            "titulo": "Entender el camino<br>ayuda a <span class='verde'>usar mejor</span>.",
             "aviso": "Ticket: un ejemplo de hardware, uno de software y qué hace el DNS.",
             "nota": "El programa también menciona implementar configuraciones básicas de red. Si no hay equipos, dejalo como observación de la red del hogar o del liceo, sin cambiar configuraciones reales en clase remota.",
         },
@@ -659,7 +659,7 @@ CLASES.append({
             "Buscar, ordenar y decidir qué tecnología usar también tiene efectos en la vida cotidiana, el trabajo y el ambiente.",
             "📚",
             "Un motor de búsqueda no 'sabe' como una persona: sigue estrategias para encontrar y ordenar datos.",
-            "La inteligencia artificial de esta clase se mira desde su presencia en el entorno, no desde la programación.",
+            "",
             "CE5.4. Reconoce, de forma mediada, la presencia y alcance del uso de algoritmos y las Ciencias de la Computación en la vida cotidiana, permitiéndole analizar el impacto en distintos aspectos de la sociedad.",
             [
                 "Impacto de la tecnología en la vida cotidiana y el ambiente.",
@@ -705,7 +705,6 @@ CLASES.append({
         {
             "tipo": "contenido",
             "insignia": "Motores · 6 min",
-            "titulo": "Buscar mejor también<br>es una <span class='azul'>estrategia</span>.",
             "columnas": 3,
             "tarjetas": [
                 {"titulo": "Palabras precisas", "texto": "Mejor 'fotosíntesis 7.º causas' que solo 'plantas'."},
@@ -741,7 +740,6 @@ CLASES.append({
         {
             "tipo": "contenido",
             "insignia": "Cierre · 5 min",
-            "titulo": "Buscar, ordenar y<br>decidir tienen <span class='verde'>consecuencias</span>.",
             "aviso": "Ticket: un algoritmo de la vida diaria, una estrategia de búsqueda y un efecto ambiental de la tecnología.",
             "nota": "Repasá los cinco criterios de CE5.4 de este grado, en lenguaje de estudiante.",
         },
@@ -763,7 +761,7 @@ CLASES.append({
             "La computadora no guarda 'una foto' o 'una letra' como nosotros las vemos: las representa con códigos.",
             "🔢",
             "Codificar es pasar una información a una forma que el equipo pueda guardar y procesar. Decodificar es el camino inverso.",
-            "También vamos a nombrar qué es una base de datos, sin diseñarla todavía.",
+            "",
             "CE5.7. Comprende cómo se organiza, procesa y gestiona la información, seleccionando diferentes formas de representación según el problema o proyecto a modelar.",
             [
                 "Concepto abstracto de computadora: entrada, salida, procesamiento y almacenamiento.",
@@ -844,7 +842,6 @@ CLASES.append({
         {
             "tipo": "contenido",
             "insignia": "Cierre · 4 min",
-            "titulo": "Representar bien<br>ayuda a <span class='verde'>usar la información</span>.",
             "aviso": "Ticket: diferencia entre pixelar y vectorial, y qué significa codificar una letra.",
             "nota": "Cerrá con almacenamiento, recuperación y el concepto de base de datos.",
         },

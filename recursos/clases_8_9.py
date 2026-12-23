@@ -21,7 +21,7 @@ CLASES.append({
             "45 minutos · aula remota",
             "Clase de 45 minutos",
             "Ciberseguridad<br><span class='azul'>cotidiana</span>",
-            "Cuidar un equipo y una cuenta no es un tema de especialistas: es parte de usar tecnología todos los días.",
+            "",
             "🔐",
             "Una amenaza se puede detectar a tiempo si sabemos qué mirar y a quién avisar.",
             "No se practican ataques. Se reconocen señales y medidas preventivas.",
@@ -52,7 +52,6 @@ CLASES.append({
         {
             "tipo": "contenido",
             "insignia": "Contraseñas · 6 min",
-            "titulo": "Gestionar credenciales<br>es un <span class='naranja'>hábito</span>.",
             "columnas": 2,
             "tarjetas": [
                 {"estilo": "verdeada", "titulo": "Ayuda", "items": ["Frases largas y propias", "Una distinta por servicio importante", "No compartirla por chat", "Cerrar sesión en equipos ajenos"]},
@@ -100,7 +99,6 @@ CLASES.append({
         {
             "tipo": "contenido",
             "insignia": "Cierre · 4 min",
-            "titulo": "Detectar a tiempo<br>también es <span class='verde'>cuidar a otros</span>.",
             "aviso": "Ticket: una medida preventiva y una señal de phishing.",
             "nota": "Cerrá con detección, prevención y aviso.",
         },
@@ -122,7 +120,7 @@ CLASES.append({
             "En 8.º no alcanza con citar: hay que contrastar fuentes, elegir un formato según el público y decir qué permisos tiene una producción.",
             "©️",
             "Publicar un trabajo también es decidir quién puede usarlo y con qué condiciones.",
-            "Copyright, copyleft y Creative Commons se presentan como ejemplos del programa.",
+            "",
             "CE5.2. Expresa y comunica ideas en diferentes formatos digitales, individual o compartiendo responsabilidades en construcciones colectivas, explorando su potencial creativo mediante el uso pertinente de una o múltiples aplicaciones.",
             [
                 "Análisis de contenidos: validez y credibilidad de las fuentes.",
@@ -190,7 +188,6 @@ CLASES.append({
         {
             "tipo": "contenido",
             "insignia": "Cierre · 5 min",
-            "titulo": "Informar bien incluye<br>fuentes y <span class='verde'>permisos</span>.",
             "aviso": "Ticket: una pregunta para contrastar una fuente y qué permiso le pondrías a tu trabajo.",
             "nota": "Repasá los cuatro criterios de CE5.2 de 8.º.",
         },
@@ -293,7 +290,6 @@ CLASES.append({
         {
             "tipo": "contenido",
             "insignia": "Cierre · 4 min",
-            "titulo": "Conectar es entender<br>roles y <span class='verde'>caminos</span>.",
             "aviso": "Ticket: un cliente, un servidor y una diferencia entre red cableada e inalámbrica.",
             "nota": "Si hay equipos en un aula presencial otro día, se puede practicar conectar a la red local.",
         },
@@ -466,7 +462,7 @@ CLASES.append({
             "tarjetas": [
                 {"titulo": "Ética", "texto": "¿Qué pasa si el sensor se equivoca? ¿A quién afecta la decisión automática?"},
                 {"titulo": "Ambiente", "texto": "Pilas, placas y plásticos también generan residuos."},
-                {"titulo": "Cuidado", "texto": "Medir personas sin avisar no es un detalle técnico: es un problema."},
+                {"titulo": "Cuidado", "texto": "Medir personas sin avisar es un problema."},
             ],
             "nota": "El cálculo de impacto es mediado: alcanza con nombrar materiales, energía y desecho.",
         },
@@ -487,7 +483,6 @@ CLASES.append({
         {
             "tipo": "contenido",
             "insignia": "Cierre · 5 min",
-            "titulo": "Integrar dispositivos<br>pide criterio, no solo <span class='verde'>piezas</span>.",
             "aviso": "Ticket: nombrá un sensor, un actuador y una pregunta ética del proyecto.",
             "nota": "Cerrá con propuesta tecnológica, ética e impacto ambiental.",
         },
@@ -599,7 +594,7 @@ CLASES.append({
             "Los algoritmos y las tecnologías emergentes ya están en casas, liceos y ciudades. Hay que reconocerlos y discutir sus efectos.",
             "🏠",
             "Internet de las cosas conecta objetos que miden y actúan. La IA puede usar esos datos para clasificar o recomendar.",
-            "La pregunta ética no es solo si funciona: es a quién afecta y con qué cuidado.",
+            "La pregunta ética es a quién afecta y con qué cuidado.",
             "CE5.4. Reconoce, de forma mediada, la presencia y alcance del uso de algoritmos y las Ciencias de la Computación en la vida cotidiana, permitiéndole analizar el impacto en distintos aspectos de la sociedad.",
             [
                 "Algoritmos y sus aplicaciones.",
@@ -642,7 +637,6 @@ CLASES.append({
         {
             "tipo": "contenido",
             "insignia": "IA · 7 min",
-            "titulo": "La IA en 8.º se mira<br>en <span class='azul'>proyectos reales</span>.",
             "columnas": 2,
             "tarjetas": [
                 {"titulo": "Puede", "texto": "Clasificar una imagen, reconocer una pose, anticipar un valor a partir de datos."},
@@ -677,7 +671,6 @@ CLASES.append({
         {
             "tipo": "contenido",
             "insignia": "Cierre · 3 min",
-            "titulo": "Reconocer el impacto<br>es parte del <span class='verde'>trabajo técnico</span>.",
             "aviso": "Ticket: un uso cotidiano de un algoritmo y una pregunta ética sobre IoT.",
             "nota": "Cerrá con los tres criterios de CE5.4 de 8.º.",
         },
@@ -700,8 +693,8 @@ CLASES.append({
             "Derechos en<br>ambientes <span class='azul'>digitales</span>",
             "En 9.º el uso crítico incluye conocer reglas que protegen derechos y sostener una identidad digital saludable.",
             "⚖️",
-            "Hay normas, hay un organismo de control y hay una forma de comportarse en línea.",
-            "Los nombres de la ley y del organismo salen del programa de este grado.",
+            "",
+            "",
             "CE6.1. Realiza un uso crítico, seguro y respetuoso de los espacios digitales y de las tecnologías de la información, para el trabajo, el ocio y la comunicación.",
             [
                 "Regulaciones para la protección de derechos en ambientes digitales: AGESIC, Ley de protección de datos personales 18.331.",
@@ -776,7 +769,6 @@ CLASES.append({
         {
             "tipo": "contenido",
             "insignia": "Cierre · 3 min",
-            "titulo": "Conocer la norma ayuda<br>a actuar con <span class='verde'>criterio</span>.",
             "aviso": "Ticket: nombrá la ley, el organismo de control y una conducta respetuosa en línea.",
             "nota": "Cerrá con los tres criterios de CE6.1.",
         },
@@ -797,7 +789,7 @@ CLASES.append({
             "Normas de estilo<br>y <span class='azul'>licencias</span>",
             "Un producto de 9.º se presenta con orden y deja claro cómo puede usarse.",
             "📝",
-            "La documentación no es un adorno: permite que otra persona entienda, revise y continúe el trabajo.",
+            "La documentación permite que otra persona entienda, revise y continúe el trabajo.",
             "Esto vale para un informe, un programa o una página.",
             "CE6.2. Reconoce la importancia e incorpora normas de estilo de organización y presentación de información y licencias de derecho de autor en sus producciones educativas en medios digitales.",
             [
@@ -862,7 +854,6 @@ CLASES.append({
         {
             "tipo": "contenido",
             "insignia": "Cierre · 5 min",
-            "titulo": "Presentar y licenciar<br>también es <span class='verde'>programar</span>.",
             "aviso": "Ticket: dos normas de presentación y la licencia que le pondrías a tu trabajo.",
             "nota": "Cerrá con los dos criterios de CE6.2.",
         },
@@ -947,7 +938,6 @@ CLASES.append({
         {
             "tipo": "contenido",
             "insignia": "Cierre · 5 min",
-            "titulo": "Mirar el impacto<br>también es parte de <span class='verde'>programar</span>.",
             "aviso": "Ticket: un ejemplo de no neutralidad y un problema de equidad.",
             "nota": "Cerrá con los dos criterios de CE6.3.",
         },
@@ -1044,8 +1034,8 @@ CLASES.append({
             "Funciones, pruebas<br>y <span class='azul'>depuración</span>",
             "Un programa de 9.º combina comandos, expresiones, procedimientos y funciones, y se mejora con pruebas.",
             "🧪",
-            "Depurar no es 'probar suerte': es buscar la causa del error y corregirla.",
-            "También aparecen roles, documentación y control de versiones.",
+            "Depurar es buscar la causa del error y corregirla.",
+            "",
             "CE6.5. Reconoce y usa distintas estrategias y prácticas de resolución en el desarrollo de programas informáticos, trabajando en forma colaborativa, creativa e interdisciplinar y perseverando en la búsqueda de soluciones.",
             [
                 "Documentación y diagramas.",
@@ -1109,7 +1099,6 @@ CLASES.append({
         {
             "tipo": "contenido",
             "insignia": "Equipo · 6 min",
-            "titulo": "Colaborar también<br>tiene <span class='violeta'>reglas</span>.",
             "columnas": 3,
             "tarjetas": [
                 {"titulo": "Roles", "texto": "Quien programa, quien prueba, quien documenta. Pueden rotar."},
@@ -1121,7 +1110,6 @@ CLASES.append({
         {
             "tipo": "contenido",
             "insignia": "Cierre · 4 min",
-            "titulo": "Probar y explicar<br>cierran el <span class='verde'>desarrollo</span>.",
             "aviso": "Ticket: una prueba para estaAprobado y qué harías si falla.",
             "nota": "Cerrá pidiendo una justificación paso a paso, como pide el criterio.",
         },
@@ -1140,7 +1128,7 @@ CLASES.append({
             "45 minutos · aula remota",
             "Clase de 45 minutos",
             "Bases de datos<br><span class='azul'>sencillas</span>",
-            "En 9.º la información no solo se recolecta: se modela, se guarda y se consulta para resolver un problema.",
+            "En 9.º la información se modela, se guarda y se consulta para resolver un problema.",
             "🗄️",
             "Una base de datos organiza registros para poder buscarlos, actualizarlos y usarlos.",
             "Hoy diseñamos una base chica en el cuaderno. No hace falta un motor profesional.",
@@ -1184,7 +1172,6 @@ CLASES.append({
         {
             "tipo": "contenido",
             "insignia": "Operaciones · 7 min",
-            "titulo": "Con los datos se puede<br><span class='azul'>hacer</span> algo.",
             "columnas": 4,
             "tarjetas": [
                 {"titulo": "Alta", "texto": "Agregar un libro."},
@@ -1316,7 +1303,6 @@ CLASES.append({
         {
             "tipo": "contenido",
             "insignia": "Cierre · 3 min",
-            "titulo": "Un proyecto de 9.º<br>se puede <span class='verde'>explicar y probar</span>.",
             "aviso": "Ticket: una parte del proyecto y una pregunta ética.",
             "nota": "Cerrá con colaboración, ética, dispositivos y, si corresponde, el módulo de IA.",
         },
