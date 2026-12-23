@@ -852,6 +852,8 @@ if __name__ == "__main__":
     import sys
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import clases_8_9
+    import generar_clases_avanzadas
     for clase in CLASES:
         generar_clase(clase)
+    generar_clases_avanzadas.main()
 
