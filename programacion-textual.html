@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Clase de 45 minutos de programación textual con JavaScript en el navegador.">
+  <title>Programación textual · 9.º</title>
+  <link rel="stylesheet" href="recursos/clase.css">
+</head>
+<body class="tema-oscuro">
+  <div class="tema">9.º · PROGRAMACIÓN</div>
+  <a class="volver" href="nivel-9.html">← Volver al grado</a>
+  <div class="progreso" id="progreso" aria-live="polite">1 / 7</div>
+
+  <main class="presentacion" aria-label="Programación textual · 9.º">
+<section class="diapositiva activa" data-nota="HTML y CSS figuran como contenido de DGES en 9.º. Acá el foco es el programa, no el diseño visual.">
+<div class="contenido">
+<div class="portada">
+<div>
+<span class="insignia">Clase de 45 minutos</span>
+<h1>Programación<br><span class='azul'>textual</span></h1>
+<p class="introduccion">En 9.º el lenguaje de texto se usa con más autonomía para construir aplicaciones y juegos sencillos.</p>
+</div>
+<aside class="tarjeta-portada">
+<div class="grande">💻</div>
+<p>JavaScript corre en el navegador. No hace falta instalar un entorno para los primeros programas.</p>
+<small>El programa sugiere JavaScript, Python o Java. Esta clase usa JavaScript porque ya está en el navegador.</small>
+</aside></div>
+<div class="ficha">
+<p><strong>9.º · Tramo 6 · énfasis en programación</strong> · 45 minutos · aula remota</p>
+<p><strong>Competencia:</strong> CE6.4. Identifica y resuelve, en grupo, problemas que pueden solucionarse con el uso de la lógica computacional, mediante distintos lenguajes de programación y dispositivos tecnológicos, en proyectos innovadores de mediana complejidad, con sentido ético, analizando, experimentando y transfiriendo sus conocimientos para enfrentar nuevos retos.</p>
+<p><strong>Contenidos:</strong></p>
+<ul><li>Lenguajes de programación textual para el desarrollo de videojuegos y aplicaciones en general.</li></ul>
+<p><strong>Criterios de logro:</strong></p>
+<ul><li>Extrapola su aprendizaje en nuevos retos.</li><li>Tolera la frustración y persevera en la búsqueda de soluciones ante problemas complejos de la realidad.</li></ul>
+</div>
+</div></section>
+<section class="diapositiva" data-nota="Si pueden, abran la consola. Si no, lean el resultado en voz alta: Hola, Ana.">
+<div class="contenido">
+<span class="insignia">Primer programa · 7 min</span>
+<h2>Un programa es una<br>secuencia de <span class='violeta'>órdenes</span>.</h2>
+<p class="introduccion">console.log muestra un resultado. En el navegador se ve en la consola.</p>
+<code class="codigo">let nombre = "Ana";
+console.log("Hola, " + nombre);</code>
+</div></section>
+<section class="diapositiva" data-nota="Preguntá el valor final: 10.">
+<div class="contenido">
+<span class="insignia">Datos · 6 min</span>
+<h2>Las variables guardan<br>valores que pueden <span class='naranja'>cambiar</span>.</h2>
+<code class="codigo">let puntos = 0;
+puntos = puntos + 10;
+console.log(puntos);</code>
+</div></section>
+<section class="diapositiva" data-nota="Relacioná con condiciones de 7.º y 8.º. Ahora se escriben en texto.">
+<div class="contenido">
+<span class="insignia">Decidir · 7 min</span>
+<h2>if y else eligen<br>un <span class='azul'>camino</span>.</h2>
+<code class="codigo">let vidas = 0;
+if (vidas === 0) {
+  console.log("Fin del juego");
+} else {
+  console.log("Seguir");
+}</code>
+</div></section>
+<section class="diapositiva" data-nota="Pedí que digan las tres salidas.">
+<div class="contenido">
+<span class="insignia">Repetir · 6 min</span>
+<h2>Un ciclo evita copiar<br>la misma <span class='violeta'>orden</span>.</h2>
+<code class="codigo">let paso = 1;
+while (paso &lt;= 3) {
+  console.log("Paso " + paso);
+  paso = paso + 1;
+}</code>
+</div></section>
+<section class="diapositiva" data-nota="Aceptá otros nombres de variable. Revisá la condición y los dos mensajes.">
+<div class="contenido">
+<span class="insignia">Actividad · 10 min</span>
+<h2>Escribí un control<br>de <span class='verde'>puntaje</span>.</h2>
+<p class="introduccion">Si el puntaje es mayor o igual a 50, mostrar 'Nivel superado'. Si no, mostrar 'Seguir intentando'.</p>
+<code class="codigo">let puntaje = 50;
+if (puntaje &gt;= 50) {
+  console.log("Nivel superado");
+} else {
+  console.log("Seguir intentando");
+}</code>
+<div class="aviso"><span>💡</span><div><strong>Para recordar:</strong><p>Primero escriban su versión. Después comparen con esta.</p></div></div>
+</div></section>
+<section class="diapositiva" data-nota="Respuesta: Seguir intentando. Valorá que expliquen el camino del if.">
+<div class="contenido">
+<span class="insignia">Cierre · 4 min</span>
+<h2>Leer, escribir y<br>probar: ese es el <span class='verde'>ciclo</span>.</h2>
+<div class="aviso"><span>💡</span><div><strong>Para recordar:</strong><p>Ticket: qué muestra el programa si puntaje vale 20.</p></div></div>
+</div></section>
+  </main>
+
+  <div class="puntos" id="puntos" aria-hidden="true"></div>
+  <button type="button" class="boton-notas" id="botonNotas">Notas</button>
+  <aside class="notas" id="notas">
+    <h3>Notas para el docente</h3>
+    <p id="textoNotas"></p>
+  </aside>
+  <div class="navegacion">
+    <button type="button" id="anterior" aria-label="Diapositiva anterior">← Atrás</button>
+    <button type="button" id="siguiente" aria-label="Diapositiva siguiente">Siguiente →</button>
+  </div>
+
+  <script src="recursos/clase.js"></script>
+</body>
+</html>

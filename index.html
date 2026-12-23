@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Clases, actividades y materiales de informática para educación secundaria."
+      content="Clases de Ciencias de la Computación organizadas por grado: 7.º, 8.º y 9.º."
     />
     <title>Clases de Informática</title>
 
@@ -45,15 +45,16 @@
         line-height: 1.55;
       }
 
-      .proximamente {
+      .aviso {
         color: #8b949e;
         font-size: 0.95rem;
         margin-bottom: 32px;
+        line-height: 1.5;
       }
 
       .clases {
         display: grid;
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(3, 1fr);
         gap: 20px;
       }
 
@@ -97,9 +98,10 @@
         margin-top: 30px;
         color: #6e7681;
         font-size: 0.85rem;
+        line-height: 1.45;
       }
 
-      @media (max-width: 600px) {
+      @media (max-width: 760px) {
         .clases {
           grid-template-columns: 1fr;
         }
@@ -116,71 +118,47 @@
       <h1>Clases de Informática</h1>
       <p class="introduccion">
         Un espacio con clases, actividades y materiales para aprender
-        informática paso a paso. Cada presentación está pensada para trabajar en
-        el aula, participar y poner en práctica las ideas.
+        informática paso a paso. Elegí el grado para ver las clases de ese
+        nivel.
       </p>
-      <p class="proximamente">
-        Este sitio está en crecimiento: voy a ir subiendo nuevas clases y
-        recursos durante el curso.
+      <p class="aviso">
+        Material propio, basado en los programas de Ciencias de la Computación
+        de Tramo 5 (7.º y 8.º) y Tramo 6 (9.º). No es material oficial de ANEP,
+        Ceibal ni BIOS.
       </p>
 
-      <section class="clases" aria-label="Clases disponibles">
-        <a class="clase" href="AI.html">
-          <div class="icon">🤖</div>
-          <h2>Introducción a la IA</h2>
+      <section class="clases" aria-label="Niveles disponibles">
+        <a class="clase" href="nivel-7.html">
+          <div class="icon">7️⃣</div>
+          <h2>7.º · Tramo 5</h2>
           <p>
-            Qué es la inteligencia artificial, cómo aprende y cómo usarla con
-            criterio.
+            Alfabetización y ciudadanía digital. Primeros algoritmos, bloques e
+            inteligencia artificial.
           </p>
         </a>
 
-        <a class="clase" href="AI%20PROMPTS.html">
-          <div class="icon">💬</div>
-          <h2>Prompts de IA</h2>
+        <a class="clase" href="nivel-8.html">
+          <div class="icon">8️⃣</div>
+          <h2>8.º · Tramo 5</h2>
           <p>
-            Cómo escribir pedidos claros y aprovechar la IA para aprender mejor.
+            Tecnología: dispositivos, sensores y datos para reconocer y
+            modificar el entorno.
           </p>
         </a>
 
-        <a class="clase" href="scratch.html">
-          <div class="icon">🧩</div>
-          <h2>Programar con Scratch</h2>
+        <a class="clase" href="nivel-9.html">
+          <div class="icon">9️⃣</div>
+          <h2>9.º · Tramo 6</h2>
           <p>
-            Primeros pasos en la programación creando proyectos con bloques.
-          </p>
-        </a>
-
-        <a class="clase" href="flowchart.html">
-          <div class="icon">🔀</div>
-          <h2>Diagramas de flujo</h2>
-          <p>
-            Cómo representar algoritmos paso a paso antes de programarlos.
-          </p>
-        </a>
-        <a class="clase" href="operadores-logicos.html">
-          <div class="icon">🔣</div>
-          <h2>Operadores lógicos</h2>
-          <p>
-            Cómo combinar condiciones con Y, O y NO para tomar decisiones en un programa.
-          </p>
-        </a>
-        <a class="clase" href="condiciones-y-decisiones.html">
-          <div class="icon">🚦</div>
-          <h2>De la condición a la decisión</h2>
-          <p>
-            Cómo un programa evalúa condiciones, las representa en un diagrama de flujo y decide qué hacer.
-          </p>
-        </a>
-        <a class="clase" href="rebelion-de-robots.html">
-          <div class="icon">🤖</div>
-          <h2>¿Sobrevivirías a una rebelión de robots?</h2>
-          <p>
-            Inteligencia artificial, algoritmos y toma de decisiones: diseñar un robot que ayude y decida de forma segura.
+            Programación con más autonomía, productos más complejos y bases de
+            datos.
           </p>
         </a>
       </section>
 
-      <footer><span id="anio"></span> · Clases de Informática</footer>
+      <footer>
+        <span id="anio"></span> · Clases de Informática · Material propio
+      </footer>
     </main>
 
     <script>

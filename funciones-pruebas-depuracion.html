@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Clase de 45 minutos sobre funciones, pruebas, depuración y trabajo incremental.">
+  <title>Funciones, pruebas y depuración · 9.º</title>
+  <link rel="stylesheet" href="recursos/clase.css">
+</head>
+<body class="tema-oscuro">
+  <div class="tema">9.º · DESARROLLO</div>
+  <a class="volver" href="nivel-9.html">← Volver al grado</a>
+  <div class="progreso" id="progreso" aria-live="polite">1 / 7</div>
+
+  <main class="presentacion" aria-label="Funciones, pruebas y depuración · 9.º">
+<section class="diapositiva activa" data-nota="Esta clase asume que ya vieron un if y un console.log. Si no, empezá por programación textual.">
+<div class="contenido">
+<div class="portada">
+<div>
+<span class="insignia">Clase de 45 minutos</span>
+<h1>Funciones, pruebas<br>y <span class='azul'>depuración</span></h1>
+<p class="introduccion">Un programa de 9.º combina comandos, expresiones, procedimientos y funciones, y se mejora con pruebas.</p>
+</div>
+<aside class="tarjeta-portada">
+<div class="grande">🧪</div>
+<p>Depurar no es 'probar suerte': es buscar la causa del error y corregirla.</p>
+<small>También aparecen roles, documentación y control de versiones.</small>
+</aside></div>
+<div class="ficha">
+<p><strong>9.º · Tramo 6 · énfasis en programación</strong> · 45 minutos · aula remota</p>
+<p><strong>Competencia:</strong> CE6.5. Reconoce y usa distintas estrategias y prácticas de resolución en el desarrollo de programas informáticos, trabajando en forma colaborativa, creativa e interdisciplinar y perseverando en la búsqueda de soluciones.</p>
+<p><strong>Contenidos:</strong></p>
+<ul><li>Documentación y diagramas.</li><li>Procesos iterativos e incrementales.</li><li>Reutilización de soluciones.</li><li>Proceso sistemático de pruebas y depuración.</li><li>Roles, desarrollo colaborativo, control de versiones y permisos.</li></ul>
+<p><strong>Criterios de logro:</strong></p>
+<ul><li>Implementa y codifica programas que incluyen una combinación de comandos, expresiones, procedimientos y funciones.</li><li>Aplica las etapas del desarrollo de software en sus desarrollos.</li><li>Describe paso a paso la ejecución de un programa y logra justificar sus partes.</li><li>Programa incorporando como estrategia procesos iterativos e incrementales.</li><li>Reutiliza soluciones ya programadas, o partes de ellas, para la resolución de nuevos problemas.</li><li>Realiza pruebas, depuración y mejoras en sus desarrollos.</li><li>Reflexiona y propone soluciones alternativas frente a las fallas detectadas en los desarrollos implementados.</li></ul>
+</div>
+</div></section>
+<section class="diapositiva" data-nota="Pedí que describan la ejecución: entra 7, compara, devuelve true, se muestra.">
+<div class="contenido">
+<span class="insignia">Función · 7 min</span>
+<h2>Una función guarda<br>una solución para <span class='violeta'>reusarla</span>.</h2>
+<code class="codigo">function estaAprobado(nota) {
+  if (nota &gt;= 6) {
+    return true;
+  } else {
+    return false;
+  }
+}
+console.log(estaAprobado(7));</code>
+</div></section>
+<section class="diapositiva" data-nota="No pidan el programa completo de entrada.">
+<div class="contenido">
+<span class="insignia">Incremental · 6 min</span>
+<h2>Primero anda poco.<br>Después se <span class='naranja'>amplía</span>.</h2>
+<div class="rejilla tres"><article class="tarjeta"><h3>1</h3><p>Mostrar la nota.</p></article><article class="tarjeta"><h3>2</h3><p>Decidir si aprueba.</p></article><article class="tarjeta"><h3>3</h3><p>Repetir para varias notas.</p></article></div>
+<div class="aviso"><span>💡</span><div><strong>Para recordar:</strong><p>Iterativo e incremental: se vuelve sobre el programa y se agrega una mejora por vez.</p></div></div>
+</div></section>
+<section class="diapositiva" data-nota="El caso 6 es el que más se olvida.">
+<div class="contenido">
+<span class="insignia">Pruebas · 8 min</span>
+<h2>Una prueba compara<br>lo esperado con lo <span class='azul'>obtenido</span>.</h2>
+<table class="tabla">
+<tr>
+<th>Entrada</th>
+<th>Esperado</th>
+<th>Si sale otra cosa</th>
+</tr>
+<tr>
+<td>7</td>
+<td>true</td>
+<td>Revisar la condición</td>
+</tr>
+<tr>
+<td>6</td>
+<td>true</td>
+<td>El límite también aprueba</td>
+</tr>
+<tr>
+<td>5</td>
+<td>false</td>
+<td>Revisar el else</td>
+</tr>
+</table>
+</div></section>
+<section class="diapositiva" data-nota="Pedí que justifiquen, no solo que cambien el símbolo.">
+<div class="contenido">
+<span class="insignia">Depurar · 7 min</span>
+<h2>Este programa tiene<br>un <span class='rojo'>error</span>.</h2>
+<p class="introduccion">Con nota 6 devuelve false. ¿Qué hay que cambiar?</p>
+<code class="codigo">function estaAprobado(nota) {
+  if (nota &gt; 6) {
+    return true;
+  } else {
+    return false;
+  }
+}</code>
+<div class="aviso"><span>💡</span><div><strong>Para recordar:</strong><p>La condición correcta incluye el igual: nota >= 6.</p></div></div>
+</div></section>
+<section class="diapositiva" data-nota="El programa nombra control de versiones y permisos. No hace falta enseñar una herramienta concreta hoy.">
+<div class="contenido">
+<span class="insignia">Equipo · 6 min</span>
+<h2>Colaborar también<br>tiene <span class='violeta'>reglas</span>.</h2>
+<div class="rejilla tres"><article class="tarjeta"><h3>Roles</h3><p>Quien programa, quien prueba, quien documenta. Pueden rotar.</p></article><article class="tarjeta"><h3>Versiones</h3><p>Guardar cambios con nombre y fecha evita pisar el trabajo.</p></article><article class="tarjeta"><h3>Permisos</h3><p>No cualquiera tiene que poder borrar el proyecto.</p></article></div>
+</div></section>
+<section class="diapositiva" data-nota="Cerrá pidiendo una justificación paso a paso, como pide el criterio.">
+<div class="contenido">
+<span class="insignia">Cierre · 4 min</span>
+<h2>Probar y explicar<br>cierran el <span class='verde'>desarrollo</span>.</h2>
+<div class="aviso"><span>💡</span><div><strong>Para recordar:</strong><p>Ticket: una prueba para estaAprobado y qué harías si falla.</p></div></div>
+</div></section>
+  </main>
+
+  <div class="puntos" id="puntos" aria-hidden="true"></div>
+  <button type="button" class="boton-notas" id="botonNotas">Notas</button>
+  <aside class="notas" id="notas">
+    <h3>Notas para el docente</h3>
+    <p id="textoNotas"></p>
+  </aside>
+  <div class="navegacion">
+    <button type="button" id="anterior" aria-label="Diapositiva anterior">← Atrás</button>
+    <button type="button" id="siguiente" aria-label="Diapositiva siguiente">Siguiente →</button>
+  </div>
+
+  <script src="recursos/clase.js"></script>
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Clase de 45 minutos sobre pasaje a programación textual, lógica booleana y anidación.">
+  <title>De bloques a texto · 8.º</title>
+  <link rel="stylesheet" href="recursos/clase.css">
+</head>
+<body class="tema-oscuro">
+  <div class="tema">8.º · PROGRAMACIÓN</div>
+  <a class="volver" href="nivel-8.html">← Volver al grado</a>
+  <div class="progreso" id="progreso" aria-live="polite">1 / 7</div>
+
+  <main class="presentacion" aria-label="De bloques a texto · 8.º">
+<section class="diapositiva activa" data-nota="Si el grupo viene de Scratch y operadores, esta clase hace el puente. No hace falta instalar nada: se lee y se escribe en el cuaderno o en un editor simple.">
+<div class="contenido">
+<div class="portada">
+<div>
+<span class="insignia">Clase de 45 minutos</span>
+<h1>De bloques<br>a <span class='azul'>texto</span></h1>
+<p class="introduccion">En 8.º se sigue usando bloques y se empieza a leer y escribir programas en texto.</p>
+</div>
+<aside class="tarjeta-portada">
+<div class="grande">⌨️</div>
+<p>La idea no cambia: instrucciones, condiciones y repeticiones. Cambia la forma de escribirlas.</p>
+<small>El programa sugiere lenguajes accesibles como JavaScript, Python o Java. Hoy usamos ejemplos cortos en texto.</small>
+</aside></div>
+<div class="ficha">
+<p><strong>8.º · Tramo 5 · énfasis en tecnología</strong> · 45 minutos · aula remota</p>
+<p><strong>Competencia:</strong> CE5.6. Identifica y resuelve, en grupo, de forma mediada, con ideas creativas, problemas sencillos del mundo real que pueden ser solucionados mediante la lógica computacional, usando tecnología, herramientas digitales, automatismos y lenguajes informáticos, partiendo de sus experiencias previas similares.</p>
+<p><strong>Contenidos:</strong></p>
+<ul><li>Programación por bloques y pasaje a la programación textual.</li><li>Anidación de estructuras selectivas e iterativas.</li><li>Lógica booleana y usos en programación.</li><li>Procesos iterativos, pruebas, depuración y documentación.</li></ul>
+<p><strong>Criterios de logro:</strong></p>
+<ul><li>Crea programas para resolver problemas, usando lenguajes de bloques y textuales.</li><li>Documenta técnicamente el software que realiza, lo presenta y explica a otros.</li><li>Desarrolla soluciones de forma iterativa e incremental, empleando la recursividad, la modularización y el testing.</li></ul>
+</div>
+</div></section>
+<section class="diapositiva" data-nota="Pedí que lean el texto en voz alta, línea por línea.">
+<div class="contenido">
+<span class="insignia">Puente · 7 min</span>
+<h2>El bloque y el texto<br>pueden decir lo <span class='violeta'>mismo</span>.</h2>
+<code class="codigo">si humedad &lt; 30:
+    mostrar "regar"
+si no:
+    mostrar "esperar"</code>
+<div class="aviso"><span>💡</span><div><strong>Para recordar:</strong><p>En bloques, esa misma decisión aparece como un 'si / si no'.</p></div></div>
+</div></section>
+<section class="diapositiva" data-nota="Si no vieron operadores, hacé un repaso de 3 minutos.">
+<div class="contenido">
+<span class="insignia">Booleanos · 7 min</span>
+<h2>Una condición vale<br>verdadero o <span class='naranja'>falso</span>.</h2>
+<div class="rejilla tres"><article class="tarjeta"><h3>Y</h3><p>Verdadero solo si las dos partes lo son.</p></article><article class="tarjeta"><h3>O</h3><p>Verdadero si al menos una lo es.</p></article><article class="tarjeta"><h3>NO</h3><p>Invierte el valor.</p></article></div>
+<div class="aviso"><span>💡</span><div><strong>Para recordar:</strong><p>En 8.º esas condiciones se combinan y se anidan dentro de otras.</p></div></div>
+</div></section>
+<section class="diapositiva" data-nota="Preguntá qué pasa si no hay luz. Después, si hay luz y la distancia es 10.">
+<div class="contenido">
+<span class="insignia">Anidar · 8 min</span>
+<h2>Una decisión puede<br>vivir dentro de <span class='azul'>otra</span>.</h2>
+<code class="codigo">si hay_luz:
+    si distancia &lt; 20:
+        frenar()
+    si no:
+        avanzar()
+si no:
+    encender_luz()</code>
+</div></section>
+<section class="diapositiva" data-nota="Relacioná con un sensor que mide varias veces, no una sola.">
+<div class="contenido">
+<span class="insignia">Repetir · 6 min</span>
+<h2>También se anidan<br><span class='violeta'>repeticiones</span>.</h2>
+<p class="introduccion">Primero se repite. Adentro, cada vez, se decide.</p>
+<code class="codigo">repetir 3 veces:
+    medir_humedad()
+    si humedad &lt; 30:
+        avisar()</code>
+</div></section>
+<section class="diapositiva" data-nota="Aceptá distintas escrituras si la lógica es correcta.">
+<div class="contenido">
+<span class="insignia">Actividad · 8 min</span>
+<h2>Pasá este bloque<br>a <span class='verde'>texto</span>.</h2>
+<p class="introduccion">Si la temperatura es mayor que 28 Y hay alguien en el aula, encender el ventilador. Si no, apagarlo.</p>
+<div class="rejilla dos"><article class="tarjeta"><h3>Qué escribir</h3><p>Una condición con Y, una acción y la alternativa.</p></article><article class="tarjeta"><h3>Qué explicar</h3><p>Un caso verdadero y un caso falso.</p></article></div>
+<div class="aviso"><span>💡</span><div><strong>Para recordar:</strong><p>Una respuesta posible: si temperatura > 28 y hay_alguien: encender() si no: apagar().</p></div></div>
+</div></section>
+<section class="diapositiva" data-nota="El criterio pide crear, documentar y explicar. Pedí esa explicación oral.">
+<div class="contenido">
+<span class="insignia">Cierre · 4 min</span>
+<h2>Documentar es poder<br><span class='verde'>explicar</span> el programa.</h2>
+<div class="aviso"><span>💡</span><div><strong>Para recordar:</strong><p>Ticket: escribí en una oración qué hace el programa anidado de la luz y la distancia.</p></div></div>
+</div></section>
+  </main>
+
+  <div class="puntos" id="puntos" aria-hidden="true"></div>
+  <button type="button" class="boton-notas" id="botonNotas">Notas</button>
+  <aside class="notas" id="notas">
+    <h3>Notas para el docente</h3>
+    <p id="textoNotas"></p>
+  </aside>
+  <div class="navegacion">
+    <button type="button" id="anterior" aria-label="Diapositiva anterior">← Atrás</button>
+    <button type="button" id="siguiente" aria-label="Diapositiva siguiente">Siguiente →</button>
+  </div>
+
+  <script src="recursos/clase.js"></script>
+</body>
+</html>
